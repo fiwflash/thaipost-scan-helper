@@ -1,0 +1,23 @@
+﻿# Local outputs that may contain real customer/tracking data
+/output/
+/ocr/raw/
+*.pdf
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Build / packaging temp
+/build/
+/dist/
+*.spec
+
+# Test/temp artifacts
+/tests/last_run*.txt
+/tests/driver_*.txt
+/tests/scan_log.tsv
+/tests/server_*.txt
+/tests/tmp_*
+/ocr/inspect/
+/ocr/hard_*.png
