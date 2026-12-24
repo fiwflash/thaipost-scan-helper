@@ -2,6 +2,7 @@
 /output/
 /ocr/raw/
 *.pdf
+*.ocrstudio.json
 
 # Python
 __pycache__/
@@ -12,6 +13,8 @@ __pycache__/
 /build/
 /dist/
 *.spec
+/ocr_studio/build/
+/ThaiPost_OCR_Studio.exe
 
 # Test/temp artifacts
 /tests/last_run*.txt
