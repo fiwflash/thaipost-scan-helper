@@ -10,6 +10,7 @@ global MAIN_TITLE := "ตัวช่วยสแกนเลขพัสดุ 
 global GUIDE_TITLE := "วิธีใช้ และ Prompt Gemini"
 global BROWSER_TITLE := "SCAN TEST PAGE"
 global REG_KEY := "HKCU\Software\PUSScanHelper"
+global SESSION_DIR := EnvGet("APPDATA") . "\PUSScanHelper"
 global gExe := ""
 global gScanLog := ""
 global gResultPath := ""
@@ -42,6 +43,9 @@ Main() {
         TestTyping(browserHwnd)
         TestPauseResume(browserHwnd)
         TestStop(browserHwnd)
+        TestQueueResumeSkip(browserHwnd)
+        TestStartLine(browserHwnd)
+        TestAutoPauseLog(browserHwnd)
     } catch Error as err {
         AddResult(false, "driver exception", err.Message . " @ " . err.File . ":" . err.Line)
     } finally {
@@ -83,10 +87,17 @@ Cleanup() {
         ProcessClose("ThaiPost_ScanHelper.exe")
     }
     try RegDelete(REG_KEY)
+    try ClearSessionFiles()
     try A_Clipboard := gOldClipboard
     try FileDelete(A_ScriptDir . "\tmp_filter_off.txt")
     try FileDelete(A_ScriptDir . "\tmp_filter_on.txt")
     try FileDelete(A_ScriptDir . "\tmp_scan.txt")
+}
+
+ClearSessionFiles() {
+    global SESSION_DIR
+    try FileDelete(SESSION_DIR . "\session.ini")
+    try FileDelete(SESSION_DIR . "\session_items.txt")
 }
 
 ; ------------------------------------------------------------------
@@ -306,7 +317,7 @@ TestStop(browserHwnd) {
     hwndBack := WinWait(MAIN_TITLE, , 4)
     AddResult(hwndBack != 0, "F9 restores the main window immediately", "")
     Sleep(200)
-    label := GetLabelByNeedle("Static", "หยุดแล้ว", MAIN_TITLE)
+    label := GetLabelByNeedle("Static", "หยุดแล้ว: ส่งแล้ว", MAIN_TITLE)
     AddResult(label != "", "stopped status is shown", label)
 
     Sleep(900)
@@ -319,8 +330,207 @@ TestStop(browserHwnd) {
 }
 
 ; ------------------------------------------------------------------
+; Feature tests: numbered queue, stop/resume/skip, session restore,
+; start-at-line field, auto-pause, resume countdown, CSV log
+; ------------------------------------------------------------------
+TestQueueResumeSkip(browserHwnd) {
+    global MAIN_TITLE, SESSION_DIR
+
+    numbers := []
+    Loop 6
+        numbers.Push("EX30000000" . A_Index . "TH")
+    file := A_ScriptDir . "\tmp_scan.txt"
+    WriteTestFile(file, JoinArray(numbers, "`r`n") . "`r`n")
+    SetAppSettingsFull(500, 1, 0, 1, 0, 0)
+    TruncateLog()
+
+    LaunchExe(file)
+    summary := GetLabelByNeedle("Static", "ทั้งหมด ", MAIN_TITLE)
+    AddResult(InStr(summary, "ทั้งหมด 6") > 0 && InStr(summary, "ส่งแล้ว 0") > 0 && InStr(summary, "รอส่ง 6") > 0 && InStr(summary, "ถัดไป #1") > 0,
+              "queue summary starts at #1 with counts", summary)
+    AddResult(GetControlByNeedle("Button", "เริ่มทำงาน", MAIN_TITLE) != "", "primary button starts as เริ่มทำงาน", "")
+
+    ClickButton("เริ่มทำงาน", MAIN_TITLE)
+    Sleep(200)
+    if !EnsureBrowserActive(browserHwnd)
+        AddResult(false, "browser is foreground before queue/resume test", "")
+    scans1 := WaitForScans(2, 7000)
+    Send("{F9}")
+    hwndBack := WinWait(MAIN_TITLE, , 4)
+    Sleep(350)
+    scans1 := ReadScans()
+    n1 := scans1.Length
+    AddResult(hwndBack != 0 && n1 >= 2 && n1 <= 3, "F9 stops first leg with 2-3 scans", "received " . n1)
+    ptr := n1 + 1
+
+    stopped := GetLabelByNeedle("Static", "หยุดแล้ว: ส่งแล้ว", MAIN_TITLE)
+    AddResult(InStr(stopped, "หยุดแล้ว: ส่งแล้ว " . n1) > 0, "stopped status reports sent count", stopped)
+    sum2 := GetLabelByNeedle("Static", "ทั้งหมด ", MAIN_TITLE)
+    AddResult(InStr(sum2, "ถัดไป #" . ptr) > 0, "queue summary points to next line after stop", sum2)
+    AddResult(GetControlByNeedle("Button", "ทำต่อจาก #" . ptr, MAIN_TITLE) != "", "primary button becomes ทำต่อจาก #next", "")
+    AddResult(FileExist(SESSION_DIR . "\session.ini") && FileExist(SESSION_DIR . "\session_items.txt"), "session files saved on stop", SESSION_DIR)
+
+    ; The next pending row is selected automatically after the stop; skip it.
+    ClickButton("ข้ามแถวที่เลือก", MAIN_TITLE)
+    Sleep(250)
+    AddResult(GetControlByNeedle("Button", "ทำต่อจาก #" . (ptr + 1), MAIN_TITLE) != "", "skip selected advances pointer to the following row", "")
+    sum3 := GetLabelByNeedle("Static", "ทั้งหมด ", MAIN_TITLE)
+    AddResult(InStr(sum3, "ข้าม 1") > 0 && InStr(sum3, "ถัดไป #" . (ptr + 1)) > 0, "skip updates queue summary", sum3)
+    AddResult(ReadScans().Length = n1, "skipping via button does not type anything", "")
+
+    CloseMain()
+    LaunchExeNoArg()
+    Sleep(200)
+    restoredMsg := GetLabelByNeedle("Static", "พบงานค้างจากครั้งก่อน", MAIN_TITLE)
+    AddResult(InStr(restoredMsg, "ถัดไป #" . (ptr + 1)) > 0, "session restored after restart points to same next line", restoredMsg)
+    sumRestored := GetLabelByNeedle("Static", "ทั้งหมด ", MAIN_TITLE)
+    AddResult(InStr(sumRestored, "ส่งแล้ว " . n1) > 0 && InStr(sumRestored, "ข้าม 1") > 0 && InStr(sumRestored, "รอส่ง " . (6 - n1 - 1)) > 0,
+              "restored queue keeps sent/skipped/pending counts", sumRestored)
+    AddResult(GetControlByNeedle("Button", "ทำต่อจาก #" . (ptr + 1), MAIN_TITLE) != "", "restored primary button offers continuation", "")
+
+    ClickButton("ทำต่อจาก #" . (ptr + 1), MAIN_TITLE)
+    Sleep(200)
+    EnsureBrowserActive(browserHwnd)
+    expectedTotal := n1 + (6 - ptr)
+    WaitForScans(expectedTotal, 9000)
+    WinWait(MAIN_TITLE, , 5)
+    Sleep(350)
+    scansFinal := ReadScans()
+    AddResult(scansFinal.Length = expectedTotal, "continuation finishes all remaining rows", "received " . scansFinal.Length . "/" . expectedTotal)
+
+    expVals := []
+    for idx, num in numbers {
+        if (idx != ptr)
+            expVals.Push(num)
+    }
+    gotVals := []
+    for s in scansFinal
+        gotVals.Push(s.value)
+    AddResult(JoinArray(gotVals, "|") = JoinArray(expVals, "|"), "resumed run sends all rows except skipped one, in order", JoinArray(gotVals, ","))
+    doneLabel := GetLabelByNeedle("Static", "เสร็จแล้ว: ส่งแล้ว", MAIN_TITLE)
+    AddResult(InStr(doneLabel, "เสร็จแล้ว: ส่งแล้ว 5 • ข้าม 1 จากทั้งหมด 6 รายการ") > 0, "completion status shows sent/skipped totals", doneLabel)
+    AddResult(!FileExist(SESSION_DIR . "\session.ini"), "session cleared after completion", "")
+    CloseMain()
+}
+
+TestStartLine(browserHwnd) {
+    global MAIN_TITLE
+
+    numbers := []
+    Loop 4
+        numbers.Push("EX50000000" . A_Index . "TH")
+    file := A_ScriptDir . "\tmp_scan.txt"
+    WriteTestFile(file, JoinArray(numbers, "`r`n") . "`r`n")
+    SetAppSettingsFull(150, 1, 0, 1, 0, 0)
+    TruncateLog()
+
+    LaunchExe(file)
+    editCtrl := FindEditNear(MAIN_TITLE, 134, 309)
+    AddResult(editCtrl != "", "start-line edit control found", editCtrl)
+    if (editCtrl = "") {
+        CloseMain()
+        return
+    }
+    ControlSetText("3", editCtrl, MAIN_TITLE)
+    ClickButton("ตั้งจุดเริ่ม", MAIN_TITLE)
+    Sleep(250)
+    sum := GetLabelByNeedle("Static", "ทั้งหมด ", MAIN_TITLE)
+    AddResult(InStr(sum, "ข้าม 2") > 0 && InStr(sum, "รอส่ง 2") > 0 && InStr(sum, "ถัดไป #3") > 0, "setting start line 3 marks rows 1-2 skipped", sum)
+    AddResult(GetControlByNeedle("Button", "ทำต่อจาก #3", MAIN_TITLE) != "", "primary button becomes ทำต่อจาก #3 after setting start", "")
+
+    ClickButton("ทำต่อจาก #3", MAIN_TITLE)
+    Sleep(200)
+    EnsureBrowserActive(browserHwnd)
+    WaitForScans(2, 6000)
+    WinWait(MAIN_TITLE, , 5)
+    Sleep(350)
+    scans := ReadScans()
+    vals := []
+    for s in scans
+        vals.Push(s.value)
+    AddResult(JoinArray(vals, "|") = "EX500000003TH|EX500000004TH", "start line 3 sends only rows 3-4", JoinArray(vals, ","))
+    doneLabel := GetLabelByNeedle("Static", "เสร็จแล้ว: ส่งแล้ว", MAIN_TITLE)
+    AddResult(InStr(doneLabel, "ส่งแล้ว 2 • ข้าม 2 จากทั้งหมด 4 รายการ") > 0, "start-line completion status counts skipped rows", doneLabel)
+    CloseMain()
+}
+
+TestAutoPauseLog(browserHwnd) {
+    global MAIN_TITLE
+
+    numbers := []
+    Loop 5
+        numbers.Push("EX40000000" . A_Index . "TH")
+    file := A_ScriptDir . "\tmp_scan.txt"
+    WriteTestFile(file, JoinArray(numbers, "`r`n") . "`r`n")
+    SetAppSettingsFull(150, 1, 0, 1, 2, 1)   ; auto-pause every 2, resume countdown 1s, log on
+    TruncateLog()
+
+    LaunchExe(file)
+    ClickButton("เริ่มทำงาน", MAIN_TITLE)
+    Sleep(200)
+    EnsureBrowserActive(browserHwnd)
+    WaitForScans(2, 7000)
+    Sleep(950)
+    AddResult(ReadScans().Length = 2, "auto-pause after 2 items stops scanning", "count=" . ReadScans().Length)
+    AddResult(!WinExist(MAIN_TITLE), "main window stays hidden while auto-paused", "")
+
+    Send("{F8}")
+    Sleep(450)
+    AddResult(ReadScans().Length = 2, "resume countdown holds off next scan (1s)", "count after 0.45s=" . ReadScans().Length)
+    WaitForScans(4, 6000)
+    Sleep(950)
+    AddResult(ReadScans().Length = 4, "auto-pause triggers again after 4 items", "count=" . ReadScans().Length)
+
+    Send("{F8}")
+    WaitForScans(5, 6000)
+    WinWait(MAIN_TITLE, , 5)
+    Sleep(350)
+    scans := ReadScans()
+    vals := []
+    for s in scans
+        vals.Push(s.value)
+    AddResult(JoinArray(vals, "|") = JoinArray(numbers, "|"), "auto-pause run delivers all 5 rows in order", JoinArray(vals, ","))
+    doneLabel := GetLabelByNeedle("Static", "เสร็จแล้ว: ส่งแล้ว", MAIN_TITLE)
+    AddResult(InStr(doneLabel, "เสร็จแล้ว: ส่งแล้ว 5 • ข้าม 0 จากทั้งหมด 5 รายการ") > 0, "auto-pause run completion status", doneLabel)
+
+    m := ""
+    if RegExMatch(doneLabel, "log: (\S+\.csv)", &m) {
+        logPath := A_MyDocuments . "\PUSScanHelper\logs\" . m[1]
+        text := FileExist(logPath) ? FileRead(logPath, "UTF-8") : ""
+        ok := (SubStr(text, 1, 23) = "line,tracking,status,time") || (InStr(text, "line,tracking,status,time") > 0)
+        Loop 5 {
+            if !InStr(text, A_Index . "," . numbers[A_Index] . ",sent,")
+                ok := false
+        }
+        AddResult(ok, "CSV log contains header and 5 sent rows", m[1])
+        try FileDelete(logPath)
+    } else {
+        AddResult(false, "CSV log path is shown in completion status", doneLabel)
+    }
+    CloseMain()
+}
+
+; ------------------------------------------------------------------
 ; Helpers
 ; ------------------------------------------------------------------
+FindEditNear(winTitle, tx, ty) {
+    best := "", bestD := 1000000
+    for ctrl in WinGetControls(winTitle) {
+        if (SubStr(ctrl, 1, 4) != "Edit")
+            continue
+        x := 0, y := 0, w := 0, h := 0
+        try ControlGetPos(&x, &y, &w, &h, ctrl, winTitle)
+        catch
+            continue
+        d := Abs(x - tx) + Abs(y - ty)
+        if (d < bestD) {
+            bestD := d
+            best := ctrl
+        }
+    }
+    return best
+}
+
 WriteTestFile(path, text) {
     if FileExist(path)
         FileDelete(path)
@@ -330,14 +540,31 @@ WriteTestFile(path, text) {
 }
 
 SetAppSettings(delay, countdown, filter) {
+    SetAppSettingsFull(delay, countdown, filter, 2, 0, 0)
+}
+
+SetAppSettingsFull(delay, countdown, filter, resume, autopause, logEnabled) {
     global REG_KEY
     RegWrite(delay, "REG_DWORD", REG_KEY, "DelayMs")
     RegWrite(countdown, "REG_DWORD", REG_KEY, "CountdownSec")
     RegWrite(filter, "REG_DWORD", REG_KEY, "FilterOnly")
+    RegWrite(resume, "REG_DWORD", REG_KEY, "ResumeSec")
+    RegWrite(autopause, "REG_DWORD", REG_KEY, "AutoPauseEvery")
+    RegWrite(logEnabled, "REG_DWORD", REG_KEY, "LogEnabled")
 }
 
-LaunchExe(inputPath) {
+LaunchExeNoArg() {
     global gExe, MAIN_TITLE
+    Run('"' . gExe . '"')
+    hwnd := WinWait(MAIN_TITLE, , 10)
+    Sleep(450)
+    return hwnd
+}
+
+LaunchExe(inputPath, clearSession := true) {
+    global gExe, MAIN_TITLE
+    if clearSession
+        ClearSessionFiles()
     Run('"' . gExe . '" "' . inputPath . '"')
     hwnd := WinWait(MAIN_TITLE, , 10)
     Sleep(350)
