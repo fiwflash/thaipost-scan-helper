@@ -1,0 +1,7380 @@
+{
+ "targets": [
+  {
+   "page": 2,
+   "row": 1,
+   "cy": 125.5,
+   "initial": [],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP128556944TH",
+     "score": 0.972,
+     "num": "BP128556944TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "en5",
+     "text": "BP128556964TH",
+     "score": 0.944,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "BP128556994TH",
+     "score": 0.982,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "srv5",
+     "text": "BP128556944TH",
+     "score": 0.899,
+     "num": "BP128556944TH",
+     "start": 2,
+     "pen": 0
+    }
+   ]
+  },
+  {
+   "page": 2,
+   "row": 11,
+   "cy": 419.0,
+   "initial": [],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "6P12855764TH",
+     "score": 0.931,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "6P1285576477H",
+     "score": 0.812,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "8P12855754TH",
+     "score": 0.874,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "srv5",
+     "text": "801285576447H",
+     "score": 0.783,
+     "num": "BP128557644TH",
+     "start": 2,
+     "pen": 0
+    }
+   ]
+  },
+  {
+   "page": 2,
+   "row": 17,
+   "cy": 606.0,
+   "initial": [
+    {
+     "pass": "s2",
+     "num": "BP128557905TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "BP128557905TH",
+     "score": 0.914,
+     "clean": true
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP1255579051H",
+     "score": 0.893,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "BP126557905TH",
+     "score": 0.858,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "BP128557905TH",
+     "score": 0.931,
+     "num": "BP128557905TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "8P1285579051H",
+     "score": 0.899,
+     "num": "BP128557905TH",
+     "start": 2,
+     "pen": 0
+    }
+   ]
+  },
+  {
+   "page": 2,
+   "row": 20,
+   "cy": 705.5,
+   "initial": [
+    {
+     "pass": "s1",
+     "num": "BP128557984TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "BP128557984T-",
+     "score": 0.954,
+     "clean": true
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP128557984TH",
+     "score": 0.921,
+     "num": "BP128557984TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "en5",
+     "text": "BP128557984TH",
+     "score": 0.828,
+     "num": "BP128557984TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "med6",
+     "text": "BP128557984TH",
+     "score": 0.973,
+     "num": "BP128557984TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "BP128557984T",
+     "score": 0.937,
+     "num": "BP128557984TH",
+     "start": 2,
+     "pen": 0
+    }
+   ]
+  },
+  {
+   "page": 3,
+   "row": 4,
+   "cy": 193.5,
+   "initial": [
+    {
+     "pass": "full",
+     "num": "BP128558344TH",
+     "start": 2,
+     "pen": 1,
+     "raw": "BP12B558344TH",
+     "score": 0.963,
+     "clean": false
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP12B558314TH",
+     "score": 0.912,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "BP1265583147",
+     "score": 0.853,
+     "num": "BP265583147TH",
+     "start": 3,
+     "pen": 0
+    },
+    {
+     "model": "med6",
+     "text": "BP12B558314TH",
+     "score": 0.915,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "srv5",
+     "text": "BP128558304TH",
+     "score": 0.834,
+     "num": null,
+     "start": null,
+     "pen": null
+    }
+   ]
+  },
+  {
+   "page": 3,
+   "row": 10,
+   "cy": 379.0,
+   "initial": [
+    {
+     "pass": "full",
+     "num": "BP128558675TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "BP128558675TH",
+     "score": 0.961,
+     "clean": true
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP:28558675TH",
+     "score": 0.967,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "BP128558675TH",
+     "score": 0.954,
+     "num": "BP128558675TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "med6",
+     "text": "BP128558675TH",
+     "score": 0.994,
+     "num": "BP128558675TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "BP:28558675TH",
+     "score": 0.97,
+     "num": null,
+     "start": null,
+     "pen": null
+    }
+   ]
+  },
+  {
+   "page": 3,
+   "row": 16,
+   "cy": 573.75,
+   "initial": [
+    {
+     "pass": "s1",
+     "num": "BP128560467TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "BP128560467TH",
+     "score": 0.979,
+     "clean": true
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP128560457TH",
+     "score": 0.972,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "BP:28560467TH",
+     "score": 0.899,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "BP128560457TH",
+     "score": 0.989,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "srv5",
+     "text": "BP128560467TH",
+     "score": 0.918,
+     "num": "BP128560467TH",
+     "start": 2,
+     "pen": 0
+    }
+   ]
+  },
+  {
+   "page": 5,
+   "row": 1,
+   "cy": 128.5,
+   "initial": [
+    {
+     "pass": "s1",
+     "num": "BP128561808TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "6P128561808TH",
+     "score": 0.971,
+     "clean": true
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP128561608TH",
+     "score": 0.905,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "BP128561808T-",
+     "score": 0.882,
+     "num": "BP128561808TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "med6",
+     "text": "BP12856180BTH",
+     "score": 0.883,
+     "num": "BP128561808TH",
+     "start": 2,
+     "pen": 1
+    },
+    {
+     "model": "srv5",
+     "text": "BP128561808T1",
+     "score": 0.871,
+     "num": "BP128561808TH",
+     "start": 2,
+     "pen": 0
+    }
+   ]
+  },
+  {
+   "page": 5,
+   "row": 6,
+   "cy": 271.5,
+   "initial": [
+    {
+     "pass": "s1",
+     "num": "BP128562043TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "BP128562043TH",
+     "score": 0.968,
+     "clean": true
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP128562043TH",
+     "score": 0.96,
+     "num": "BP128562043TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "en5",
+     "text": "BP128562043",
+     "score": 0.939,
+     "num": "BP128562043TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "med6",
+     "text": "BP128562043TH",
+     "score": 0.967,
+     "num": "BP128562043TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "BP128562043TH",
+     "score": 0.904,
+     "num": "BP128562043TH",
+     "start": 2,
+     "pen": 0
+    }
+   ]
+  },
+  {
+   "page": 5,
+   "row": 15,
+   "cy": 550.5,
+   "initial": [
+    {
+     "pass": "s1",
+     "num": "BP128562352TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "BP128562352TH",
+     "score": 0.96,
+     "clean": true
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP128567352TH",
+     "score": 0.962,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "BP128567352TH",
+     "score": 0.951,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "BP128562352TH",
+     "score": 0.987,
+     "num": "BP128562352TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "BP128567352TH",
+     "score": 0.975,
+     "num": null,
+     "start": null,
+     "pen": null
+    }
+   ]
+  },
+  {
+   "page": 6,
+   "row": 1,
+   "cy": 102.5,
+   "initial": [
+    {
+     "pass": "s1",
+     "num": "BP128562882TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "BP128562882TH",
+     "score": 0.975,
+     "clean": true
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP128562682TH",
+     "score": 0.913,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "BP128562882TH",
+     "score": 0.923,
+     "num": "BP128562882TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "med6",
+     "text": "BP128562682TH",
+     "score": 0.964,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "srv5",
+     "text": "BP128562682TH",
+     "score": 0.897,
+     "num": null,
+     "start": null,
+     "pen": null
+    }
+   ]
+  },
+  {
+   "page": 6,
+   "row": 8,
+   "cy": 304.25,
+   "initial": [
+    {
+     "pass": "full",
+     "num": "BP128563494TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "3P128563494TH1",
+     "score": 0.954,
+     "clean": true
+    },
+    {
+     "pass": "s1",
+     "num": "BP128563494TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "3P128563494TH",
+     "score": 0.895,
+     "clean": true
+    },
+    {
+     "pass": "s2",
+     "num": "BP285634917TH",
+     "start": 3,
+     "pen": 1,
+     "raw": "BP128563491TH1",
+     "score": 0.924,
+     "clean": false
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP128563491TH",
+     "score": 0.905,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "3P128563491T",
+     "score": 0.878,
+     "num": "BP285634917TH",
+     "start": 3,
+     "pen": 1
+    },
+    {
+     "model": "med6",
+     "text": "BP128563494TH",
+     "score": 0.929,
+     "num": "BP128563494TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "BP128563494TH",
+     "score": 0.914,
+     "num": "BP128563494TH",
+     "start": 2,
+     "pen": 0
+    }
+   ]
+  },
+  {
+   "page": 6,
+   "row": 16,
+   "cy": 556.5,
+   "initial": [],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP:2857184CTH",
+     "score": 0.881,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "EP:2857164CTH",
+     "score": 0.844,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "eP:2857184CTH",
+     "score": 0.88,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "srv5",
+     "text": "BP:2857164CTH",
+     "score": 0.881,
+     "num": null,
+     "start": null,
+     "pen": null
+    }
+   ]
+  },
+  {
+   "page": 6,
+   "row": 18,
+   "cy": 624.0,
+   "initial": [],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "8P128571986TH",
+     "score": 0.92,
+     "num": "BP128571986TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "en5",
+     "text": "BP1285719861H",
+     "score": 0.907,
+     "num": "BP128571986TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "med6",
+     "text": "BP128571986TH",
+     "score": 0.931,
+     "num": "BP128571986TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "BP1285719861H",
+     "score": 0.916,
+     "num": "BP128571986TH",
+     "start": 2,
+     "pen": 0
+    }
+   ]
+  },
+  {
+   "page": 7,
+   "row": 6,
+   "cy": 265.5,
+   "initial": [
+    {
+     "pass": "s1",
+     "num": "BP128574276TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "3P128574276TH",
+     "score": 0.941,
+     "clean": true
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "2P128571276TH",
+     "score": 0.932,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "3P128574276TH",
+     "score": 0.915,
+     "num": "BP128574276TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "med6",
+     "text": "BP128574276TH",
+     "score": 0.928,
+     "num": "BP128574276TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "2P128570276TH",
+     "score": 0.926,
+     "num": null,
+     "start": null,
+     "pen": null
+    }
+   ]
+  },
+  {
+   "page": 7,
+   "row": 7,
+   "cy": 296.5,
+   "initial": [],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP12857<316TH",
+     "score": 0.898,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "BP12657C316TH",
+     "score": 0.802,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "BP128574316TH",
+     "score": 0.928,
+     "num": "BP128574316TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "BP128574316TH",
+     "score": 0.86,
+     "num": "BP128574316TH",
+     "start": 2,
+     "pen": 0
+    }
+   ]
+  },
+  {
+   "page": 7,
+   "row": 17,
+   "cy": 616.5,
+   "initial": [
+    {
+     "pass": "s1",
+     "num": "BP128574829TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "BP128574829TH",
+     "score": 0.961,
+     "clean": true
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "6128571829TH",
+     "score": 0.956,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "BP128571829TH",
+     "score": 0.944,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "BP128571829TH",
+     "score": 0.89,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "srv5",
+     "text": "BP128571829TH",
+     "score": 0.908,
+     "num": null,
+     "start": null,
+     "pen": null
+    }
+   ]
+  },
+  {
+   "page": 8,
+   "row": 1,
+   "cy": 164.0,
+   "initial": [
+    {
+     "pass": "s1",
+     "num": "BP128575268TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "aP128575268TH",
+     "score": 0.945,
+     "clean": true
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP128575268TH",
+     "score": 0.958,
+     "num": "BP128575268TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "en5",
+     "text": "BP128575268TH",
+     "score": 0.891,
+     "num": "BP128575268TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "med6",
+     "text": "BP128575268TH",
+     "score": 0.967,
+     "num": "BP128575268TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "BP128575260TH",
+     "score": 0.89,
+     "num": null,
+     "start": null,
+     "pen": null
+    }
+   ]
+  },
+  {
+   "page": 8,
+   "row": 4,
+   "cy": 242.5,
+   "initial": [
+    {
+     "pass": "full",
+     "num": "BP128575356TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "6P1285753567H",
+     "score": 0.878,
+     "clean": true
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "6P120575356TH",
+     "score": 0.901,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "5128975356TH",
+     "score": 0.678,
+     "num": "BP512897535TH",
+     "start": 0,
+     "pen": 0
+    },
+    {
+     "model": "med6",
+     "text": "G0128575356TH",
+     "score": 0.853,
+     "num": "BP128575356TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "GP120575156TH",
+     "score": 0.83,
+     "num": null,
+     "start": null,
+     "pen": null
+    }
+   ]
+  },
+  {
+   "page": 8,
+   "row": 6,
+   "cy": 296.5,
+   "initial": [],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "DP)28575958TH",
+     "score": 0.897,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "BP78575458TH",
+     "score": 0.853,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "BP)28575458TH",
+     "score": 0.921,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "srv5",
+     "text": "DP)ZH575458TH",
+     "score": 0.827,
+     "num": null,
+     "start": null,
+     "pen": null
+    }
+   ]
+  },
+  {
+   "page": 8,
+   "row": 7,
+   "cy": 324.0,
+   "initial": [],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP128575975TH",
+     "score": 0.969,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "BP:28575475TH",
+     "score": 0.95,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "BP128575975TH",
+     "score": 0.967,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "srv5",
+     "text": "BP:28575975TH",
+     "score": 0.939,
+     "num": null,
+     "start": null,
+     "pen": null
+    }
+   ]
+  },
+  {
+   "page": 8,
+   "row": 8,
+   "cy": 352.5,
+   "initial": [],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP:28575625TH",
+     "score": 0.877,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "3P:28575625TH",
+     "score": 0.859,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "BP:28575625TH",
+     "score": 0.964,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "srv5",
+     "text": "BP:28575625TH",
+     "score": 0.932,
+     "num": null,
+     "start": null,
+     "pen": null
+    }
+   ]
+  },
+  {
+   "page": 8,
+   "row": 9,
+   "cy": 380.0,
+   "initial": [],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP:28583560TH",
+     "score": 0.952,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "28583560TH",
+     "score": 0.939,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "BP:28583560TH",
+     "score": 0.89,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "srv5",
+     "text": "3P:20583560TH",
+     "score": 0.887,
+     "num": null,
+     "start": null,
+     "pen": null
+    }
+   ]
+  },
+  {
+   "page": 8,
+   "row": 13,
+   "cy": 496.5,
+   "initial": [
+    {
+     "pass": "full",
+     "num": "BP128583732TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "6P1285837321H",
+     "score": 0.896,
+     "clean": true
+    },
+    {
+     "pass": "s1",
+     "num": "BP128837321TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "6P128>837321H",
+     "score": 0.944,
+     "clean": true
+    },
+    {
+     "pass": "s2",
+     "num": "BP128583732TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "BP1285837321H",
+     "score": 0.968,
+     "clean": true
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "6P1285837321H",
+     "score": 0.968,
+     "num": "BP128583732TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "en5",
+     "text": "621285837321H",
+     "score": 0.916,
+     "num": "BP128583732TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "med6",
+     "text": "6P1285837321H",
+     "score": 0.911,
+     "num": "BP128583732TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "61285837321H",
+     "score": 0.917,
+     "num": "BP128583732TH",
+     "start": 1,
+     "pen": 0
+    }
+   ]
+  },
+  {
+   "page": 8,
+   "row": 15,
+   "cy": 556.5,
+   "initial": [],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "8P128593834TH",
+     "score": 0.868,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "BP128593834TH",
+     "score": 0.864,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "80128583834TH",
+     "score": 0.856,
+     "num": "BP128583834TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "89128593834TH",
+     "score": 0.814,
+     "num": null,
+     "start": null,
+     "pen": null
+    }
+   ]
+  },
+  {
+   "page": 8,
+   "row": 16,
+   "cy": 587.25,
+   "initial": [
+    {
+     "pass": "s2",
+     "num": "BP128583879TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "BP128583879TH",
+     "score": 0.952,
+     "clean": true
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP128583679TH",
+     "score": 0.958,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "BP128583679TH",
+     "score": 0.975,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "BP128583679TH",
+     "score": 0.969,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "srv5",
+     "text": "BP128583679TH",
+     "score": 0.946,
+     "num": null,
+     "start": null,
+     "pen": null
+    }
+   ]
+  },
+  {
+   "page": 8,
+   "row": 17,
+   "cy": 618.5,
+   "initial": [
+    {
+     "pass": "s2",
+     "num": "BP128583882TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "BP128583882TH",
+     "score": 0.965,
+     "clean": true
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP126583882TH",
+     "score": 0.966,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "BP1265838827",
+     "score": 0.93,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "BP128583882TH",
+     "score": 0.96,
+     "num": "BP128583882TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "B28583882TH",
+     "score": 0.874,
+     "num": null,
+     "start": null,
+     "pen": null
+    }
+   ]
+  },
+  {
+   "page": 8,
+   "row": 18,
+   "cy": 650.5,
+   "initial": [],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP12858394CTH",
+     "score": 0.988,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "BP:2858394CTH",
+     "score": 0.986,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "BP12858394CTH",
+     "score": 0.981,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "srv5",
+     "text": "BP:2858394CTH",
+     "score": 0.874,
+     "num": null,
+     "start": null,
+     "pen": null
+    }
+   ]
+  },
+  {
+   "page": 9,
+   "row": 7,
+   "cy": 251.5,
+   "initial": [
+    {
+     "pass": "full",
+     "num": "BP128584596TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "3P128584596T4",
+     "score": 0.886,
+     "clean": true
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP128584596TH",
+     "score": 0.967,
+     "num": "BP128584596TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "en5",
+     "text": "BP128554596T",
+     "score": 0.909,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "BP128584596TH",
+     "score": 0.966,
+     "num": "BP128584596TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "BP12854596T1",
+     "score": 0.923,
+     "num": null,
+     "start": null,
+     "pen": null
+    }
+   ]
+  },
+  {
+   "page": 9,
+   "row": 13,
+   "cy": 454.0,
+   "initial": [],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP12858479CTH",
+     "score": 0.993,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "BP12858479CT-",
+     "score": 0.909,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "BP12858479CTH",
+     "score": 0.971,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "srv5",
+     "text": "BP12858479CTH",
+     "score": 0.983,
+     "num": null,
+     "start": null,
+     "pen": null
+    }
+   ]
+  },
+  {
+   "page": 9,
+   "row": 18,
+   "cy": 631.5,
+   "initial": [
+    {
+     "pass": "full",
+     "num": "BP128585129TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "BP128585129TH",
+     "score": 0.995,
+     "clean": true
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP128585:29TH",
+     "score": 0.993,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "BP128585:29TH",
+     "score": 0.996,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "BP128585:29TH",
+     "score": 0.982,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "srv5",
+     "text": "BP128585:29TH",
+     "score": 0.977,
+     "num": null,
+     "start": null,
+     "pen": null
+    }
+   ]
+  },
+  {
+   "page": 10,
+   "row": 7,
+   "cy": 283.0,
+   "initial": [],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP12858561BTH",
+     "score": 0.926,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "BP12858561BTH",
+     "score": 0.941,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "BP128585B18TH",
+     "score": 0.915,
+     "num": "BP128585818TH",
+     "start": 2,
+     "pen": 1
+    },
+    {
+     "model": "srv5",
+     "text": "BP128585B1BTH",
+     "score": 0.898,
+     "num": "BP128585818TH",
+     "start": 2,
+     "pen": 2
+    }
+   ]
+  },
+  {
+   "page": 10,
+   "row": 9,
+   "cy": 342.0,
+   "initial": [
+    {
+     "pass": "s2",
+     "num": "BP285859067TH",
+     "start": 2,
+     "pen": 1,
+     "raw": "BP:28585906T11",
+     "score": 0.863,
+     "clean": false
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "B:2658590611",
+     "score": 0.835,
+     "num": "BP658590611TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "en5",
+     "text": "2658590671",
+     "score": 0.86,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "B:28585906T1",
+     "score": 0.866,
+     "num": "BP285859067TH",
+     "start": 1,
+     "pen": 1
+    },
+    {
+     "model": "srv5",
+     "text": "28585906711",
+     "score": 0.871,
+     "num": "BP285859067TH",
+     "start": 0,
+     "pen": 0
+    }
+   ]
+  },
+  {
+   "page": 10,
+   "row": 12,
+   "cy": 434.0,
+   "initial": [],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP128586035TH",
+     "score": 0.956,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "BP128586036TH",
+     "score": 0.898,
+     "num": "BP128586036TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "med6",
+     "text": "BP128586036TH",
+     "score": 0.957,
+     "num": "BP128586036TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "BP128586036TH",
+     "score": 0.939,
+     "num": "BP128586036TH",
+     "start": 2,
+     "pen": 0
+    }
+   ]
+  },
+  {
+   "page": 11,
+   "row": 6,
+   "cy": 222.5,
+   "initial": [
+    {
+     "pass": "s1",
+     "num": "BP128606929TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "BP128606929TH",
+     "score": 0.987,
+     "clean": true
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP128506929TH",
+     "score": 0.97,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "BP1286069297H",
+     "score": 0.949,
+     "num": "BP128606929TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "med6",
+     "text": "BP128606929TH",
+     "score": 0.989,
+     "num": "BP128606929TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "BP128606929TH",
+     "score": 0.946,
+     "num": "BP128606929TH",
+     "start": 2,
+     "pen": 0
+    }
+   ]
+  },
+  {
+   "page": 11,
+   "row": 16,
+   "cy": 583.0,
+   "initial": [
+    {
+     "pass": "full",
+     "num": "BP128607456TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "BP128607456TH",
+     "score": 0.944,
+     "clean": true
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP128607456TH",
+     "score": 0.996,
+     "num": "BP128607456TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "en5",
+     "text": "BP12860/456T-1",
+     "score": 0.925,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "BP128607456TH",
+     "score": 0.991,
+     "num": "BP128607456TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "BP12860/456TH",
+     "score": 0.977,
+     "num": null,
+     "start": null,
+     "pen": null
+    }
+   ]
+  },
+  {
+   "page": 12,
+   "row": 9,
+   "cy": 358.5,
+   "initial": [],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP128608947TH",
+     "score": 0.977,
+     "num": "BP128608947TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "en5",
+     "text": "BP128608947TH",
+     "score": 0.947,
+     "num": "BP128608947TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "med6",
+     "text": "BP128608947TH",
+     "score": 0.975,
+     "num": "BP128608947TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "BP128608947TH",
+     "score": 0.974,
+     "num": "BP128608947TH",
+     "start": 2,
+     "pen": 0
+    }
+   ]
+  },
+  {
+   "page": 13,
+   "row": 17,
+   "cy": 610.0,
+   "initial": [],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP128519689TH",
+     "score": 0.986,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "BP128619689T",
+     "score": 0.997,
+     "num": "BP128619689TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "med6",
+     "text": "BP128619689TH",
+     "score": 0.998,
+     "num": "BP128619689TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "BP128619689TH",
+     "score": 0.994,
+     "num": "BP128619689TH",
+     "start": 2,
+     "pen": 0
+    }
+   ]
+  },
+  {
+   "page": 15,
+   "row": 1,
+   "cy": 39.5,
+   "initial": [],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP128520775TH",
+     "score": 0.996,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "BP128620775TH",
+     "score": 0.96,
+     "num": "BP128620775TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "med6",
+     "text": "BP128620775TH",
+     "score": 0.974,
+     "num": "BP128620775TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "BP128620775TH",
+     "score": 0.985,
+     "num": "BP128620775TH",
+     "start": 2,
+     "pen": 0
+    }
+   ]
+  },
+  {
+   "page": 15,
+   "row": 9,
+   "cy": 304.0,
+   "initial": [
+    {
+     "pass": "full",
+     "num": "BP128621081TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "BP128621081TH",
+     "score": 0.999,
+     "clean": true
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP128621081TH",
+     "score": 0.975,
+     "num": "BP128621081TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "en5",
+     "text": "BP128621081TH",
+     "score": 0.961,
+     "num": "BP128621081TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "med6",
+     "text": "BP128621081TH",
+     "score": 0.998,
+     "num": "BP128621081TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "BP128621081TH",
+     "score": 0.993,
+     "num": "BP128621081TH",
+     "start": 2,
+     "pen": 0
+    }
+   ]
+  },
+  {
+   "page": 17,
+   "row": 2,
+   "cy": 135.0,
+   "initial": [],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP128623062TH",
+     "score": 0.957,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "BP1286230627H",
+     "score": 0.932,
+     "num": "BP286230627TH",
+     "start": 3,
+     "pen": 0
+    },
+    {
+     "model": "med6",
+     "text": "BP128623082TH",
+     "score": 0.956,
+     "num": "BP128623082TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "BP128623062TH",
+     "score": 0.958,
+     "num": null,
+     "start": null,
+     "pen": null
+    }
+   ]
+  },
+  {
+   "page": 17,
+   "row": 3,
+   "cy": 163.0,
+   "initial": [
+    {
+     "pass": "full",
+     "num": "BP128623119TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "9P128623119TH",
+     "score": 0.982,
+     "clean": true
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "9P:28623119TH",
+     "score": 0.952,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "9P:28623119TH",
+     "score": 0.932,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "9P:28623119TH",
+     "score": 0.973,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "srv5",
+     "text": "AP:28623119TH",
+     "score": 0.927,
+     "num": null,
+     "start": null,
+     "pen": null
+    }
+   ]
+  },
+  {
+   "page": 17,
+   "row": 8,
+   "cy": 310.0,
+   "initial": [
+    {
+     "pass": "s1",
+     "num": "BP128623312TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "8P128623312TH",
+     "score": 0.956,
+     "clean": true
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "8P128523312TH",
+     "score": 0.956,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "BP128623312TH",
+     "score": 0.94,
+     "num": "BP128623312TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "med6",
+     "text": "BP128623312TH",
+     "score": 0.94,
+     "num": "BP128623312TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "BP128523312TH",
+     "score": 0.933,
+     "num": null,
+     "start": null,
+     "pen": null
+    }
+   ]
+  },
+  {
+   "page": 17,
+   "row": 14,
+   "cy": 493.0,
+   "initial": [],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "8P128523715TH",
+     "score": 0.976,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "8P128623715TH",
+     "score": 0.923,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "8P128623715TH",
+     "score": 0.941,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "srv5",
+     "text": "8P128623715TH",
+     "score": 0.944,
+     "num": null,
+     "start": null,
+     "pen": null
+    }
+   ]
+  },
+  {
+   "page": 17,
+   "row": 24,
+   "cy": 818.5,
+   "initial": [
+    {
+     "pass": "full",
+     "num": "BP128624281TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "BP128624281TH",
+     "score": 0.984,
+     "clean": true
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP128524281TH",
+     "score": 0.983,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "BP128624281TH",
+     "score": 0.995,
+     "num": "BP128624281TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "med6",
+     "text": "BP128624281TH",
+     "score": 0.974,
+     "num": "BP128624281TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "BP128624281TH",
+     "score": 0.995,
+     "num": "BP128624281TH",
+     "start": 2,
+     "pen": 0
+    }
+   ]
+  },
+  {
+   "page": 18,
+   "row": 4,
+   "cy": 197.5,
+   "initial": [
+    {
+     "pass": "s1",
+     "num": "BP128624423TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "BP128624423TH",
+     "score": 0.961,
+     "clean": true
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "B128624023TH",
+     "score": 0.938,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "B=12862423TH",
+     "score": 0.856,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "B0128624423TH",
+     "score": 0.886,
+     "num": "BP128624423TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "B128624023TH",
+     "score": 0.828,
+     "num": null,
+     "start": null,
+     "pen": null
+    }
+   ]
+  },
+  {
+   "page": 18,
+   "row": 5,
+   "cy": 226.25,
+   "initial": [
+    {
+     "pass": "full",
+     "num": "BP128624468TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "BP128624468TH",
+     "score": 0.925,
+     "clean": true
+    },
+    {
+     "pass": "s1",
+     "num": "BP126624068TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "BP126624068TH",
+     "score": 0.891,
+     "clean": true
+    },
+    {
+     "pass": "s2",
+     "num": "BP128624468TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "BP128624468TH",
+     "score": 0.965,
+     "clean": true
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP128624468TH",
+     "score": 0.95,
+     "num": "BP128624468TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "en5",
+     "text": "BP128624468H",
+     "score": 0.909,
+     "num": "BP128624468TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "med6",
+     "text": "BP128624468TH",
+     "score": 0.979,
+     "num": "BP128624468TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "BP1286244681H",
+     "score": 0.919,
+     "num": "BP128624468TH",
+     "start": 2,
+     "pen": 0
+    }
+   ]
+  },
+  {
+   "page": 18,
+   "row": 6,
+   "cy": 256.0,
+   "initial": [
+    {
+     "pass": "s1",
+     "num": "BP128624499TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "3P128624499TH",
+     "score": 0.981,
+     "clean": true
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP128624499TH",
+     "score": 0.968,
+     "num": "BP128624499TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "en5",
+     "text": "3P:20620×9TH",
+     "score": 0.694,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "BP12862499TH",
+     "score": 0.953,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "srv5",
+     "text": "BP:20624499TH",
+     "score": 0.933,
+     "num": null,
+     "start": null,
+     "pen": null
+    }
+   ]
+  },
+  {
+   "page": 18,
+   "row": 8,
+   "cy": 316.25,
+   "initial": [],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP128524573TH",
+     "score": 0.936,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "P178524573TH",
+     "score": 0.797,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "BP128524573TH",
+     "score": 0.932,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "srv5",
+     "text": "BP128524573",
+     "score": 0.87,
+     "num": null,
+     "start": null,
+     "pen": null
+    }
+   ]
+  },
+  {
+   "page": 18,
+   "row": 9,
+   "cy": 345.75,
+   "initial": [],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "8P126245001H",
+     "score": 0.882,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "BP:28624507",
+     "score": 0.822,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "BP12662450011H",
+     "score": 0.892,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "srv5",
+     "text": "8P:2662450011",
+     "score": 0.797,
+     "num": null,
+     "start": null,
+     "pen": null
+    }
+   ]
+  },
+  {
+   "page": 18,
+   "row": 11,
+   "cy": 407.0,
+   "initial": [
+    {
+     "pass": "s2",
+     "num": "BP128624701TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "BP128624701TH",
+     "score": 0.997,
+     "clean": true
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP128624701TH",
+     "score": 0.993,
+     "num": "BP128624701TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "en5",
+     "text": "3P128624701TH",
+     "score": 0.871,
+     "num": "BP128624701TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "med6",
+     "text": "BP128624701TH",
+     "score": 0.998,
+     "num": "BP128624701TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "BP128624701TH",
+     "score": 0.972,
+     "num": "BP128624701TH",
+     "start": 2,
+     "pen": 0
+    }
+   ]
+  },
+  {
+   "page": 18,
+   "row": 12,
+   "cy": 437.5,
+   "initial": [
+    {
+     "pass": "full",
+     "num": "BP128627291TH",
+     "start": 1,
+     "pen": 0,
+     "raw": "B12862<7291H",
+     "score": 0.842,
+     "clean": false
+    },
+    {
+     "pass": "s1",
+     "num": "BP128624729TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "6P1286247291H",
+     "score": 0.873,
+     "clean": true
+    },
+    {
+     "pass": "s2",
+     "num": "BP128624729TH",
+     "start": 1,
+     "pen": 0,
+     "raw": "B1286247291H",
+     "score": 0.903,
+     "clean": false
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP1286247291H",
+     "score": 0.877,
+     "num": "BP128624729TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "en5",
+     "text": "6:286247291H",
+     "score": 0.917,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "BP1286247291H",
+     "score": 0.882,
+     "num": "BP128624729TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "6286247291H",
+     "score": 0.818,
+     "num": null,
+     "start": null,
+     "pen": null
+    }
+   ]
+  },
+  {
+   "page": 18,
+   "row": 15,
+   "cy": 531.0,
+   "initial": [],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP128521825TH",
+     "score": 0.971,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "BP128621825T",
+     "score": 0.943,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "BP128624825TH",
+     "score": 0.957,
+     "num": "BP128624825TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "BP128621825TH",
+     "score": 0.962,
+     "num": null,
+     "start": null,
+     "pen": null
+    }
+   ]
+  },
+  {
+   "page": 18,
+   "row": 18,
+   "cy": 628.0,
+   "initial": [
+    {
+     "pass": "full",
+     "num": "BP128624919TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "9P128624919TH",
+     "score": 0.957,
+     "clean": true
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "9P128674919TH",
+     "score": 0.968,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "P128674919T",
+     "score": 0.967,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "9P128624919TH",
+     "score": 0.968,
+     "num": "BP128624919TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "9P128624919TH",
+     "score": 0.895,
+     "num": "BP128624919TH",
+     "start": 2,
+     "pen": 0
+    }
+   ]
+  },
+  {
+   "page": 21,
+   "row": 7,
+   "cy": 282.0,
+   "initial": [
+    {
+     "pass": "full",
+     "num": "BP128632760TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "BP128632760TH",
+     "score": 0.933,
+     "clean": true
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP128532760TH",
+     "score": 0.989,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "BP128632760TH",
+     "score": 0.961,
+     "num": "BP128632760TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "med6",
+     "text": "BP128632760TH",
+     "score": 0.98,
+     "num": "BP128632760TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "BP128632760TH",
+     "score": 0.986,
+     "num": "BP128632760TH",
+     "start": 2,
+     "pen": 0
+    }
+   ]
+  },
+  {
+   "page": 21,
+   "row": 10,
+   "cy": 384.5,
+   "initial": [
+    {
+     "pass": "s1",
+     "num": "BP128632858TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "BP128632858TH",
+     "score": 0.995,
+     "clean": true
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP128632858TH",
+     "score": 0.979,
+     "num": "BP128632858TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "en5",
+     "text": "BP128632658TH",
+     "score": 0.922,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "BP128632858TH",
+     "score": 0.995,
+     "num": "BP128632858TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "BP1286328581H",
+     "score": 0.918,
+     "num": "BP128632858TH",
+     "start": 2,
+     "pen": 0
+    }
+   ]
+  },
+  {
+   "page": 21,
+   "row": 18,
+   "cy": 659.5,
+   "initial": [
+    {
+     "pass": "full",
+     "num": "BP128633178TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "BP128633178TH",
+     "score": 0.96,
+     "clean": true
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP128633178TH",
+     "score": 0.979,
+     "num": "BP128633178TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "en5",
+     "text": "BP128633178TH",
+     "score": 0.985,
+     "num": "BP128633178TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "med6",
+     "text": "BP128633178TH",
+     "score": 0.976,
+     "num": "BP128633178TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "BP128633178TH",
+     "score": 0.99,
+     "num": "BP128633178TH",
+     "start": 2,
+     "pen": 0
+    }
+   ]
+  },
+  {
+   "page": 22,
+   "row": 11,
+   "cy": 412.0,
+   "initial": [],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "EP1786340231H",
+     "score": 0.918,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "BP178631023TH",
+     "score": 0.819,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "eP128634023TH",
+     "score": 0.924,
+     "num": "BP128634023TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "BP:286310231H",
+     "score": 0.867,
+     "num": null,
+     "start": null,
+     "pen": null
+    }
+   ]
+  },
+  {
+   "page": 22,
+   "row": 15,
+   "cy": 547.5,
+   "initial": [],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP128634108TH",
+     "score": 0.967,
+     "num": "BP128634108TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "en5",
+     "text": "BP128634108TH",
+     "score": 0.97,
+     "num": "BP128634108TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "med6",
+     "text": "BP128634108TH",
+     "score": 0.979,
+     "num": "BP128634108TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "BP128634108TH",
+     "score": 0.975,
+     "num": "BP128634108TH",
+     "start": 2,
+     "pen": 0
+    }
+   ]
+  },
+  {
+   "page": 23,
+   "row": 6,
+   "cy": 259.0,
+   "initial": [
+    {
+     "pass": "s2",
+     "num": "BP128634686TH",
+     "start": 2,
+     "pen": 1,
+     "raw": "BP1286346B6TH",
+     "score": 0.95,
+     "clean": false
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP1286346B6TH",
+     "score": 0.952,
+     "num": "BP128634686TH",
+     "start": 2,
+     "pen": 1
+    },
+    {
+     "model": "en5",
+     "text": "BP1286346B6H",
+     "score": 0.907,
+     "num": "BP128634686TH",
+     "start": 2,
+     "pen": 1
+    },
+    {
+     "model": "med6",
+     "text": "BP1286346B6TH",
+     "score": 0.942,
+     "num": "BP128634686TH",
+     "start": 2,
+     "pen": 1
+    },
+    {
+     "model": "srv5",
+     "text": "BP1286346861H",
+     "score": 0.912,
+     "num": "BP128634686TH",
+     "start": 2,
+     "pen": 0
+    }
+   ]
+  },
+  {
+   "page": 24,
+   "row": 5,
+   "cy": 265.25,
+   "initial": [
+    {
+     "pass": "s1",
+     "num": "BP128635718TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "BP128635718TH",
+     "score": 0.979,
+     "clean": true
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP128535718TH",
+     "score": 0.986,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "BP12863571BTH",
+     "score": 0.896,
+     "num": "BP128635718TH",
+     "start": 2,
+     "pen": 1
+    },
+    {
+     "model": "med6",
+     "text": "BP128635718TH",
+     "score": 0.995,
+     "num": "BP128635718TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "BP128635718TH",
+     "score": 0.98,
+     "num": "BP128635718TH",
+     "start": 2,
+     "pen": 0
+    }
+   ]
+  },
+  {
+   "page": 24,
+   "row": 9,
+   "cy": 393.5,
+   "initial": [],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP128635871TH",
+     "score": 0.981,
+     "num": "BP128635871TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "en5",
+     "text": "BP128635871TH",
+     "score": 0.912,
+     "num": "BP128635871TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "med6",
+     "text": "BP1286358711H",
+     "score": 0.959,
+     "num": "BP128635871TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "BP128635871TH",
+     "score": 0.949,
+     "num": "BP128635871TH",
+     "start": 2,
+     "pen": 0
+    }
+   ]
+  },
+  {
+   "page": 24,
+   "row": 10,
+   "cy": 426.5,
+   "initial": [
+    {
+     "pass": "s2",
+     "num": "BP128635899TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "BP128635899TH",
+     "score": 0.971,
+     "clean": true
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP128635699TH",
+     "score": 0.962,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "BP128635899TH",
+     "score": 0.935,
+     "num": "BP128635899TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "med6",
+     "text": "BP128635899TH",
+     "score": 0.98,
+     "num": "BP128635899TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "BP128635899TH",
+     "score": 0.951,
+     "num": "BP128635899TH",
+     "start": 2,
+     "pen": 0
+    }
+   ]
+  },
+  {
+   "page": 24,
+   "row": 15,
+   "cy": 587.5,
+   "initial": [],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP125635007TH",
+     "score": 0.998,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "BP125636007TH",
+     "score": 0.918,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "BP125635007TH",
+     "score": 0.956,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "srv5",
+     "text": "BP125635007TH",
+     "score": 0.951,
+     "num": null,
+     "start": null,
+     "pen": null
+    }
+   ]
+  },
+  {
+   "page": 24,
+   "row": 16,
+   "cy": 620.5,
+   "initial": [
+    {
+     "pass": "s1",
+     "num": "BP128636086TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "8P128636086TH",
+     "score": 0.979,
+     "clean": true
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "8P128636086TH",
+     "score": 0.955,
+     "num": "BP128636086TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "en5",
+     "text": "BP128636086TH",
+     "score": 0.959,
+     "num": "BP128636086TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "med6",
+     "text": "8P128636086TH",
+     "score": 0.97,
+     "num": "BP128636086TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "BP128636086TH",
+     "score": 0.971,
+     "num": "BP128636086TH",
+     "start": 2,
+     "pen": 0
+    }
+   ]
+  },
+  {
+   "page": 24,
+   "row": 18,
+   "cy": 687.0,
+   "initial": [
+    {
+     "pass": "s1",
+     "num": "BP128636188TH",
+     "start": 2,
+     "pen": 1,
+     "raw": "BP12863618BTH",
+     "score": 0.984,
+     "clean": false
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP128636188TH",
+     "score": 0.965,
+     "num": "BP128636188TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "en5",
+     "text": "BP128636188T-H",
+     "score": 0.869,
+     "num": "BP128636188TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "med6",
+     "text": "BP128636188TH",
+     "score": 0.973,
+     "num": "BP128636188TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "BP12863618BTH",
+     "score": 0.939,
+     "num": "BP128636188TH",
+     "start": 2,
+     "pen": 1
+    }
+   ]
+  },
+  {
+   "page": 27,
+   "row": 17,
+   "cy": 565.0,
+   "initial": [],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "SP128640210TH",
+     "score": 0.959,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "BP:28640210T",
+     "score": 0.867,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "SP128640240TH",
+     "score": 0.957,
+     "num": "BP128640240TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "SP128640210TH",
+     "score": 0.92,
+     "num": null,
+     "start": null,
+     "pen": null
+    }
+   ]
+  },
+  {
+   "page": 27,
+   "row": 21,
+   "cy": 711.75,
+   "initial": [
+    {
+     "pass": "full",
+     "num": "BP128640409TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "BP128640409TH",
+     "score": 0.957,
+     "clean": true
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP128540409TH",
+     "score": 0.958,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "BP128640409TH",
+     "score": 0.969,
+     "num": "BP128640409TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "med6",
+     "text": "BP128640409TH",
+     "score": 0.985,
+     "num": "BP128640409TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "BP128640409TH",
+     "score": 0.993,
+     "num": "BP128640409TH",
+     "start": 2,
+     "pen": 0
+    }
+   ]
+  },
+  {
+   "page": 28,
+   "row": 8,
+   "cy": 355.0,
+   "initial": [],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "8P128556134TH",
+     "score": 0.968,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "BP178656134T-",
+     "score": 0.881,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "BP128556134TH",
+     "score": 0.941,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "srv5",
+     "text": "BP128656134TH",
+     "score": 0.916,
+     "num": "BP128656134TH",
+     "start": 2,
+     "pen": 0
+    }
+   ]
+  },
+  {
+   "page": 28,
+   "row": 12,
+   "cy": 483.5,
+   "initial": [],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP128656356TH",
+     "score": 0.991,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "BP128656356TH",
+     "score": 0.963,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "BP128656356TH",
+     "score": 0.974,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "srv5",
+     "text": "BP128656366TH",
+     "score": 0.94,
+     "num": null,
+     "start": null,
+     "pen": null
+    }
+   ]
+  },
+  {
+   "page": 28,
+   "row": 13,
+   "cy": 515.5,
+   "initial": [],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "P128656143T",
+     "score": 0.983,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "BP128656143T",
+     "score": 0.933,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "BP128656143TH",
+     "score": 0.944,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "srv5",
+     "text": "BP128656143T",
+     "score": 0.874,
+     "num": null,
+     "start": null,
+     "pen": null
+    }
+   ]
+  },
+  {
+   "page": 28,
+   "row": 17,
+   "cy": 646.5,
+   "initial": [
+    {
+     "pass": "s2",
+     "num": "BP128656620TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "BP128656620TH",
+     "score": 0.979,
+     "clean": true
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP128656620TH",
+     "score": 0.972,
+     "num": "BP128656620TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "en5",
+     "text": "BP128656620T",
+     "score": 0.91,
+     "num": "BP128656620TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "med6",
+     "text": "BP128656620TH",
+     "score": 0.965,
+     "num": "BP128656620TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "BP128656620TH",
+     "score": 0.93,
+     "num": "BP128656620TH",
+     "start": 2,
+     "pen": 0
+    }
+   ]
+  },
+  {
+   "page": 28,
+   "row": 22,
+   "cy": 815.0,
+   "initial": [
+    {
+     "pass": "s2",
+     "num": "BP128656911TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "BP128656911TH",
+     "score": 0.998,
+     "clean": true
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP128656911TH",
+     "score": 0.996,
+     "num": "BP128656911TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "en5",
+     "text": "BP128656911T",
+     "score": 0.976,
+     "num": "BP128656911TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "med6",
+     "text": "BP128656911TH",
+     "score": 0.999,
+     "num": "BP128656911TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "BP128656911T-",
+     "score": 0.98,
+     "num": "BP128656911TH",
+     "start": 2,
+     "pen": 0
+    }
+   ]
+  },
+  {
+   "page": 29,
+   "row": 2,
+   "cy": 83.0,
+   "initial": [
+    {
+     "pass": "full",
+     "num": "BP128657276TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "BP128657276TH",
+     "score": 0.991,
+     "clean": true
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP128657276TH",
+     "score": 0.989,
+     "num": "BP128657276TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "en5",
+     "text": "BP128657276TH",
+     "score": 0.982,
+     "num": "BP128657276TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "med6",
+     "text": "BP128657276TH",
+     "score": 0.999,
+     "num": "BP128657276TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "BP:28657276TH",
+     "score": 0.929,
+     "num": null,
+     "start": null,
+     "pen": null
+    }
+   ]
+  },
+  {
+   "page": 29,
+   "row": 9,
+   "cy": 298.5,
+   "initial": [
+    {
+     "pass": "s2",
+     "num": "BP128657815TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "BP128657815TH",
+     "score": 0.994,
+     "clean": true
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP128657815TH",
+     "score": 0.993,
+     "num": "BP128657815TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "en5",
+     "text": "BP128657815TH",
+     "score": 0.96,
+     "num": "BP128657815TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "med6",
+     "text": "BP128657815TH",
+     "score": 0.985,
+     "num": "BP128657815TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "BP128657815TH",
+     "score": 0.993,
+     "num": "BP128657815TH",
+     "start": 2,
+     "pen": 0
+    }
+   ]
+  },
+  {
+   "page": 31,
+   "row": 17,
+   "cy": 641.5,
+   "initial": [],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP128657300TH",
+     "score": 0.98,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "BP128667300TH",
+     "score": 0.963,
+     "num": "BP128667300TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "med6",
+     "text": "BP1286673C0TH",
+     "score": 0.965,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "srv5",
+     "text": "BP128667300TH",
+     "score": 0.928,
+     "num": "BP128667300TH",
+     "start": 2,
+     "pen": 0
+    }
+   ]
+  },
+  {
+   "page": 32,
+   "row": 2,
+   "cy": 182.5,
+   "initial": [],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP1285676261H",
+     "score": 0.896,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "BP12856762671",
+     "score": 0.783,
+     "num": "BP856762671TH",
+     "start": 4,
+     "pen": 0
+    },
+    {
+     "model": "med6",
+     "text": "BP12667626TH",
+     "score": 0.842,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "srv5",
+     "text": "BP128667626TH1",
+     "score": 0.837,
+     "num": null,
+     "start": null,
+     "pen": null
+    }
+   ]
+  },
+  {
+   "page": 32,
+   "row": 4,
+   "cy": 244.5,
+   "initial": [
+    {
+     "pass": "s1",
+     "num": "BP128667931TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "6P128667931TH",
+     "score": 0.967,
+     "clean": true
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP12B667931TH",
+     "score": 0.924,
+     "num": "BP128667931TH",
+     "start": 2,
+     "pen": 1
+    },
+    {
+     "model": "en5",
+     "text": "6P128667931TH",
+     "score": 0.923,
+     "num": "BP128667931TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "med6",
+     "text": "BP128667931TH",
+     "score": 0.899,
+     "num": "BP128667931TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "BP128667931TH",
+     "score": 0.882,
+     "num": "BP128667931TH",
+     "start": 2,
+     "pen": 0
+    }
+   ]
+  },
+  {
+   "page": 32,
+   "row": 5,
+   "cy": 276.0,
+   "initial": [],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP128657962TH",
+     "score": 0.998,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "BP128667962TH",
+     "score": 0.95,
+     "num": "BP128667962TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "med6",
+     "text": "BP128657962TH",
+     "score": 0.997,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "srv5",
+     "text": "BP128667962TH",
+     "score": 0.928,
+     "num": "BP128667962TH",
+     "start": 2,
+     "pen": 0
+    }
+   ]
+  },
+  {
+   "page": 32,
+   "row": 6,
+   "cy": 307.0,
+   "initial": [],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "3P128656035TH",
+     "score": 0.932,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "BP12860357H",
+     "score": 0.886,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "BP12866035TH",
+     "score": 0.959,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "srv5",
+     "text": "BP128666035H",
+     "score": 0.892,
+     "num": null,
+     "start": null,
+     "pen": null
+    }
+   ]
+  },
+  {
+   "page": 32,
+   "row": 9,
+   "cy": 401.0,
+   "initial": [],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP128568150TH",
+     "score": 0.991,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "BP:28668150TH",
+     "score": 0.84,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "BP128668150TH",
+     "score": 0.963,
+     "num": "BP128668150TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "BP128668150TH",
+     "score": 0.954,
+     "num": "BP128668150TH",
+     "start": 2,
+     "pen": 0
+    }
+   ]
+  },
+  {
+   "page": 32,
+   "row": 10,
+   "cy": 432.25,
+   "initial": [],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP128568203TH",
+     "score": 0.943,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "BP:286682037H",
+     "score": 0.883,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "BP128668203TH",
+     "score": 0.923,
+     "num": "BP128668203TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "28668203TH",
+     "score": 0.96,
+     "num": null,
+     "start": null,
+     "pen": null
+    }
+   ]
+  },
+  {
+   "page": 32,
+   "row": 12,
+   "cy": 495.25,
+   "initial": [
+    {
+     "pass": "s2",
+     "num": "BP128672993TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "BP128672993TH",
+     "score": 0.961,
+     "clean": true
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP1286729931H",
+     "score": 0.954,
+     "num": "BP128672993TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "en5",
+     "text": "3P1286725931H",
+     "score": 0.885,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "BP1286729931H",
+     "score": 0.995,
+     "num": "BP128672993TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "BP1286729931H",
+     "score": 0.939,
+     "num": "BP128672993TH",
+     "start": 2,
+     "pen": 0
+    }
+   ]
+  },
+  {
+   "page": 32,
+   "row": 17,
+   "cy": 655.5,
+   "initial": [],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "2P1266732481H",
+     "score": 0.922,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "BP12667324BIH",
+     "score": 0.896,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "BP1266732481H",
+     "score": 0.938,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "srv5",
+     "text": "BP1266732481H",
+     "score": 0.859,
+     "num": null,
+     "start": null,
+     "pen": null
+    }
+   ]
+  },
+  {
+   "page": 32,
+   "row": 20,
+   "cy": 753.5,
+   "initial": [
+    {
+     "pass": "full",
+     "num": "BP128673384TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "BP128673384TH",
+     "score": 0.996,
+     "clean": true
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP128673384TH",
+     "score": 0.966,
+     "num": "BP128673384TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "en5",
+     "text": "BP128673381TH",
+     "score": 0.935,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "BP128673384TH",
+     "score": 0.993,
+     "num": "BP128673384TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "BP128673381TH",
+     "score": 0.983,
+     "num": null,
+     "start": null,
+     "pen": null
+    }
+   ]
+  },
+  {
+   "page": 33,
+   "row": 8,
+   "cy": 340.75,
+   "initial": [],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP128674019TH",
+     "score": 0.936,
+     "num": "BP128674019TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "en5",
+     "text": "B1286740:9TH",
+     "score": 0.959,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "BP128674019TH",
+     "score": 0.982,
+     "num": "BP128674019TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "BP1286740:9TH",
+     "score": 0.901,
+     "num": null,
+     "start": null,
+     "pen": null
+    }
+   ]
+  },
+  {
+   "page": 33,
+   "row": 11,
+   "cy": 438.5,
+   "initial": [
+    {
+     "pass": "s1",
+     "num": "BP128674067TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "BP128674067T-",
+     "score": 0.983,
+     "clean": true
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP12B674067T-",
+     "score": 0.943,
+     "num": "BP128674067TH",
+     "start": 2,
+     "pen": 1
+    },
+    {
+     "model": "en5",
+     "text": "BP128674067T",
+     "score": 0.975,
+     "num": "BP128674067TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "med6",
+     "text": "BP12B674067TH",
+     "score": 0.933,
+     "num": "BP128674067TH",
+     "start": 2,
+     "pen": 1
+    },
+    {
+     "model": "srv5",
+     "text": "BP128674067T-",
+     "score": 0.931,
+     "num": "BP128674067TH",
+     "start": 2,
+     "pen": 0
+    }
+   ]
+  },
+  {
+   "page": 33,
+   "row": 12,
+   "cy": 470.0,
+   "initial": [
+    {
+     "pass": "s1",
+     "num": "BP128674124TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "BP128674124TH",
+     "score": 0.998,
+     "clean": true
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP128674124TH",
+     "score": 0.967,
+     "num": "BP128674124TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "en5",
+     "text": "BP128674121TH",
+     "score": 0.913,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "BP128674124TH",
+     "score": 0.993,
+     "num": "BP128674124TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "BP128674121TH",
+     "score": 0.944,
+     "num": null,
+     "start": null,
+     "pen": null
+    }
+   ]
+  },
+  {
+   "page": 33,
+   "row": 13,
+   "cy": 502.0,
+   "initial": [
+    {
+     "pass": "s2",
+     "num": "BP128674186TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "BP128674186TH",
+     "score": 0.956,
+     "clean": true
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP128674185TH",
+     "score": 0.949,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "BP128674186TH",
+     "score": 0.919,
+     "num": "BP128674186TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "med6",
+     "text": "BP128674186TH",
+     "score": 0.971,
+     "num": "BP128674186TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "BP1286741851H",
+     "score": 0.926,
+     "num": null,
+     "start": null,
+     "pen": null
+    }
+   ]
+  },
+  {
+   "page": 33,
+   "row": 15,
+   "cy": 567.5,
+   "initial": [
+    {
+     "pass": "full",
+     "num": "BP128674226TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "BP128674226TH",
+     "score": 0.974,
+     "clean": true
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP125674226TH",
+     "score": 0.972,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "BP1256742267H",
+     "score": 0.9,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "BP128674226TH",
+     "score": 0.976,
+     "num": "BP128674226TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "BP125674226TH",
+     "score": 0.898,
+     "num": null,
+     "start": null,
+     "pen": null
+    }
+   ]
+  },
+  {
+   "page": 34,
+   "row": 4,
+   "cy": 191.25,
+   "initial": [
+    {
+     "pass": "s2",
+     "num": "BP128674756TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "BP128674756TH",
+     "score": 0.974,
+     "clean": true
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP128674756TH",
+     "score": 0.983,
+     "num": "BP128674756TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "en5",
+     "text": "BP128674756T1",
+     "score": 0.891,
+     "num": "BP128674756TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "med6",
+     "text": "BP128674756TH",
+     "score": 0.994,
+     "num": "BP128674756TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "P128674756TH",
+     "score": 0.926,
+     "num": "BP128674756TH",
+     "start": 1,
+     "pen": 0
+    }
+   ]
+  },
+  {
+   "page": 34,
+   "row": 8,
+   "cy": 318.5,
+   "initial": [],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP128674946TH",
+     "score": 0.928,
+     "num": "BP128674946TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "en5",
+     "text": "3P128674946TH",
+     "score": 0.924,
+     "num": "BP128674946TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "med6",
+     "text": "3P128674946TH",
+     "score": 0.94,
+     "num": "BP128674946TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "BP128674946T-",
+     "score": 0.932,
+     "num": "BP128674946TH",
+     "start": 2,
+     "pen": 0
+    }
+   ]
+  },
+  {
+   "page": 34,
+   "row": 20,
+   "cy": 714.0,
+   "initial": [
+    {
+     "pass": "s1",
+     "num": "BP128677576TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "BP128677576TH",
+     "score": 0.967,
+     "clean": true
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP128577576TH",
+     "score": 0.995,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "BP128677576TH",
+     "score": 0.98,
+     "num": "BP128677576TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "med6",
+     "text": "BP128577576TH",
+     "score": 0.976,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "srv5",
+     "text": "BP128677576TH",
+     "score": 0.932,
+     "num": "BP128677576TH",
+     "start": 2,
+     "pen": 0
+    }
+   ]
+  },
+  {
+   "page": 35,
+   "row": 9,
+   "cy": 324.5,
+   "initial": [
+    {
+     "pass": "full",
+     "num": "BP128678205TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "BP128678205TH",
+     "score": 0.983,
+     "clean": true
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP128578205TH",
+     "score": 0.947,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "BP128678205TH",
+     "score": 0.959,
+     "num": "BP128678205TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "med6",
+     "text": "BP128678205TH",
+     "score": 0.969,
+     "num": "BP128678205TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "B128678205TH",
+     "score": 0.985,
+     "num": "BP128678205TH",
+     "start": 1,
+     "pen": 0
+    }
+   ]
+  },
+  {
+   "page": 36,
+   "row": 6,
+   "cy": 236.75,
+   "initial": [
+    {
+     "pass": "s2",
+     "num": "BP128680495TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "BP128680495TH",
+     "score": 0.992,
+     "clean": true
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP128680495TH",
+     "score": 0.964,
+     "num": "BP128680495TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "en5",
+     "text": "BP128680495TH",
+     "score": 0.848,
+     "num": "BP128680495TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "med6",
+     "text": "BP128680495TH",
+     "score": 0.997,
+     "num": "BP128680495TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "BP128680495TH",
+     "score": 0.994,
+     "num": "BP128680495TH",
+     "start": 2,
+     "pen": 0
+    }
+   ]
+  },
+  {
+   "page": 36,
+   "row": 14,
+   "cy": 517.5,
+   "initial": [
+    {
+     "pass": "full",
+     "num": "BP128680955TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "BP128680955TH",
+     "score": 0.993,
+     "clean": true
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP128680955TH",
+     "score": 0.973,
+     "num": "BP128680955TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "en5",
+     "text": "BP128680955TH",
+     "score": 0.989,
+     "num": "BP128680955TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "med6",
+     "text": "BP128680955TH",
+     "score": 0.991,
+     "num": "BP128680955TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "BP128680955TH",
+     "score": 0.987,
+     "num": "BP128680955TH",
+     "start": 2,
+     "pen": 0
+    }
+   ]
+  },
+  {
+   "page": 36,
+   "row": 20,
+   "cy": 734.0,
+   "initial": [],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP128581156TH",
+     "score": 0.963,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "BP12868:156TH",
+     "score": 0.93,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "BP128681156TH",
+     "score": 0.975,
+     "num": "BP128681156TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "BP128681156TH",
+     "score": 0.989,
+     "num": "BP128681156TH",
+     "start": 2,
+     "pen": 0
+    }
+   ]
+  },
+  {
+   "page": 37,
+   "row": 20,
+   "cy": 711.5,
+   "initial": [],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP12869C881TH",
+     "score": 0.98,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "BP128690881TH",
+     "score": 0.993,
+     "num": "BP128690881TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "med6",
+     "text": "BP128690881TH",
+     "score": 0.999,
+     "num": "BP128690881TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "BP128690881TH",
+     "score": 0.991,
+     "num": "BP128690881TH",
+     "start": 2,
+     "pen": 0
+    }
+   ]
+  },
+  {
+   "page": 40,
+   "row": 10,
+   "cy": 396.0,
+   "initial": [],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP128704339TH",
+     "score": 0.999,
+     "num": "BP128704339TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "en5",
+     "text": "BP128704339TH",
+     "score": 0.985,
+     "num": "BP128704339TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "med6",
+     "text": "BP128704339TH",
+     "score": 0.994,
+     "num": "BP128704339TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "BP128704339TH",
+     "score": 0.994,
+     "num": "BP128704339TH",
+     "start": 2,
+     "pen": 0
+    }
+   ]
+  },
+  {
+   "page": 40,
+   "row": 12,
+   "cy": 468.5,
+   "initial": [
+    {
+     "pass": "full",
+     "num": "BP128704387TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "BP128704387TH",
+     "score": 0.96,
+     "clean": true
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP1287C4387TH",
+     "score": 0.978,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "BP1287C438/TH",
+     "score": 0.964,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "BP1287C4387TH",
+     "score": 0.983,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "srv5",
+     "text": "BP1287C438/TH",
+     "score": 0.962,
+     "num": null,
+     "start": null,
+     "pen": null
+    }
+   ]
+  },
+  {
+   "page": 41,
+   "row": 10,
+   "cy": 384.0,
+   "initial": [],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "3P12870654/TH",
+     "score": 0.961,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "3P12870654/TH",
+     "score": 0.954,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "3P128706547TH",
+     "score": 0.942,
+     "num": "BP128706547TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "BP12870654/TH",
+     "score": 0.917,
+     "num": null,
+     "start": null,
+     "pen": null
+    }
+   ]
+  },
+  {
+   "page": 41,
+   "row": 19,
+   "cy": 699.75,
+   "initial": [
+    {
+     "pass": "s1",
+     "num": "BP128706975TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "BP128706975TH",
+     "score": 1.0,
+     "clean": true
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP128706975TH",
+     "score": 0.993,
+     "num": "BP128706975TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "en5",
+     "text": "BP128706975TH",
+     "score": 0.961,
+     "num": "BP128706975TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "med6",
+     "text": "BP128706975TH",
+     "score": 0.995,
+     "num": "BP128706975TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "BP128706975TH",
+     "score": 0.999,
+     "num": "BP128706975TH",
+     "start": 2,
+     "pen": 0
+    }
+   ]
+  },
+  {
+   "page": 42,
+   "row": 5,
+   "cy": 257.5,
+   "initial": [],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP128785063TH",
+     "score": 0.99,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "BP128786063TH",
+     "score": 0.941,
+     "num": "BP128786063TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "med6",
+     "text": "BP128786063TH",
+     "score": 0.965,
+     "num": "BP128786063TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "BP128786063TH",
+     "score": 0.952,
+     "num": "BP128786063TH",
+     "start": 2,
+     "pen": 0
+    }
+   ]
+  },
+  {
+   "page": 42,
+   "row": 7,
+   "cy": 323.0,
+   "initial": [
+    {
+     "pass": "s2",
+     "num": "BP128786085TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "BP128786085TH",
+     "score": 0.933,
+     "clean": true
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP128786085TH",
+     "score": 0.955,
+     "num": "BP128786085TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "en5",
+     "text": "BP128786055TH",
+     "score": 0.913,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "BP128786085TH",
+     "score": 0.967,
+     "num": "BP128786085TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "B128786085TH",
+     "score": 0.908,
+     "num": "BP128786085TH",
+     "start": 1,
+     "pen": 0
+    }
+   ]
+  },
+  {
+   "page": 42,
+   "row": 10,
+   "cy": 421.0,
+   "initial": [],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "3P1257861171H",
+     "score": 0.963,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "BP1257861171H",
+     "score": 0.925,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "BP1257861171H",
+     "score": 0.961,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "srv5",
+     "text": "3F1287861171H",
+     "score": 0.916,
+     "num": "BP128786117TH",
+     "start": 2,
+     "pen": 0
+    }
+   ]
+  },
+  {
+   "page": 42,
+   "row": 16,
+   "cy": 620.0,
+   "initial": [
+    {
+     "pass": "full",
+     "num": "BP128786179TH",
+     "start": 2,
+     "pen": 1,
+     "raw": "BP1287B6179TH",
+     "score": 0.904,
+     "clean": false
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP128785179TH",
+     "score": 0.969,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "BP128756179TH",
+     "score": 0.928,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "BP1287861791H",
+     "score": 0.938,
+     "num": "BP128786179TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "BP1287861791H",
+     "score": 0.933,
+     "num": "BP128786179TH",
+     "start": 2,
+     "pen": 0
+    }
+   ]
+  },
+  {
+   "page": 42,
+   "row": 19,
+   "cy": 725.0,
+   "initial": [
+    {
+     "pass": "full",
+     "num": "BP128786205TH",
+     "start": 2,
+     "pen": 1,
+     "raw": "BP12B786205TH",
+     "score": 0.995,
+     "clean": false
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP12B785205TH",
+     "score": 0.988,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "BP:2B786205TH",
+     "score": 0.911,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "BP12B786205TH",
+     "score": 0.967,
+     "num": "BP128786205TH",
+     "start": 2,
+     "pen": 1
+    },
+    {
+     "model": "srv5",
+     "text": "BP:2B786205TH",
+     "score": 0.921,
+     "num": null,
+     "start": null,
+     "pen": null
+    }
+   ]
+  },
+  {
+   "page": 43,
+   "row": 1,
+   "cy": 133.0,
+   "initial": [
+    {
+     "pass": "s1",
+     "num": "BP128786275TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "BP128786275TH",
+     "score": 0.982,
+     "clean": true
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP12876275TH",
+     "score": 0.982,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "BP128786275TH",
+     "score": 0.89,
+     "num": "BP128786275TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "med6",
+     "text": "BP128786275TH",
+     "score": 0.966,
+     "num": "BP128786275TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "BP1287866275TH",
+     "score": 0.917,
+     "num": null,
+     "start": null,
+     "pen": null
+    }
+   ]
+  },
+  {
+   "page": 43,
+   "row": 5,
+   "cy": 260.0,
+   "initial": [
+    {
+     "pass": "s2",
+     "num": "BP128786315TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "BP128786315TH",
+     "score": 0.978,
+     "clean": true
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP:28786315TH",
+     "score": 0.992,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "BP:28786315TH",
+     "score": 0.882,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "BP128786315TH",
+     "score": 0.994,
+     "num": "BP128786315TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "BP:28786315TH",
+     "score": 0.938,
+     "num": null,
+     "start": null,
+     "pen": null
+    }
+   ]
+  },
+  {
+   "page": 43,
+   "row": 7,
+   "cy": 323.75,
+   "initial": [
+    {
+     "pass": "s1",
+     "num": "BP128786338TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "8P128786338TH",
+     "score": 0.962,
+     "clean": true
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP125786338TH",
+     "score": 0.975,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "BP128786338TH",
+     "score": 0.957,
+     "num": "BP128786338TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "med6",
+     "text": "BP128786338TH",
+     "score": 0.993,
+     "num": "BP128786338TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "BP128786338TH",
+     "score": 0.958,
+     "num": "BP128786338TH",
+     "start": 2,
+     "pen": 0
+    }
+   ]
+  },
+  {
+   "page": 43,
+   "row": 8,
+   "cy": 356.0,
+   "initial": [
+    {
+     "pass": "full",
+     "num": "BP128786341TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "BP128786341TH",
+     "score": 0.964,
+     "clean": true
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP128786341TH",
+     "score": 0.978,
+     "num": "BP128786341TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "en5",
+     "text": "BP178786341TH",
+     "score": 0.948,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "BP128786341TH",
+     "score": 0.99,
+     "num": "BP128786341TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "BP1287863411H",
+     "score": 0.903,
+     "num": "BP128786341TH",
+     "start": 2,
+     "pen": 0
+    }
+   ]
+  },
+  {
+   "page": 43,
+   "row": 10,
+   "cy": 420.0,
+   "initial": [],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP128785369TH",
+     "score": 0.964,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "BP128786369TH",
+     "score": 0.934,
+     "num": "BP128786369TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "med6",
+     "text": "BP128786369TH",
+     "score": 0.969,
+     "num": "BP128786369TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "B128786369TH",
+     "score": 0.928,
+     "num": "BP128786369TH",
+     "start": 1,
+     "pen": 0
+    }
+   ]
+  },
+  {
+   "page": 43,
+   "row": 20,
+   "cy": 752.5,
+   "initial": [
+    {
+     "pass": "full",
+     "num": "BP128786465TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "BP128786465TH",
+     "score": 0.982,
+     "clean": true
+    },
+    {
+     "pass": "s1",
+     "num": "BP128786465TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "BP128786465TH",
+     "score": 0.969,
+     "clean": true
+    },
+    {
+     "pass": "s2",
+     "num": "BP128786165TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "BP128786165TH",
+     "score": 0.99,
+     "clean": true
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP128786465TH",
+     "score": 0.908,
+     "num": "BP128786465TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "en5",
+     "text": "BP128786165T",
+     "score": 0.97,
+     "num": "BP128786165TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "med6",
+     "text": "BP128786165TH",
+     "score": 0.943,
+     "num": "BP128786165TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "BP128786465TH",
+     "score": 0.933,
+     "num": "BP128786465TH",
+     "start": 2,
+     "pen": 0
+    }
+   ]
+  },
+  {
+   "page": 44,
+   "row": 3,
+   "cy": 179.25,
+   "initial": [],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "2P128785595TH",
+     "score": 0.927,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "EP128786545T",
+     "score": 0.922,
+     "num": "BP128786545TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "med6",
+     "text": "eP128786595TH",
+     "score": 0.929,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "srv5",
+     "text": "BP128786515TH",
+     "score": 0.892,
+     "num": null,
+     "start": null,
+     "pen": null
+    }
+   ]
+  },
+  {
+   "page": 44,
+   "row": 11,
+   "cy": 424.0,
+   "initial": [],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "8P128785620TH",
+     "score": 0.98,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "8P128785620T4",
+     "score": 0.914,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "8P128785620TH",
+     "score": 0.973,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "srv5",
+     "text": "8P128786620TH",
+     "score": 0.953,
+     "num": "BP128786620TH",
+     "start": 2,
+     "pen": 0
+    }
+   ]
+  },
+  {
+   "page": 44,
+   "row": 16,
+   "cy": 579.0,
+   "initial": [
+    {
+     "pass": "s2",
+     "num": "BP128786678TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "BP1287866781H",
+     "score": 0.964,
+     "clean": true
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP1287866781H",
+     "score": 0.97,
+     "num": "BP128786678TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "en5",
+     "text": "BP:28786678TH",
+     "score": 0.989,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "BP1287866781H",
+     "score": 0.947,
+     "num": "BP128786678TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "P:287866781H",
+     "score": 0.89,
+     "num": null,
+     "start": null,
+     "pen": null
+    }
+   ]
+  },
+  {
+   "page": 45,
+   "row": 2,
+   "cy": 202.5,
+   "initial": [
+    {
+     "pass": "full",
+     "num": "BP128765783TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "BP128765783TH",
+     "score": 0.983,
+     "clean": true
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP128765783TH",
+     "score": 0.956,
+     "num": "BP128765783TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "en5",
+     "text": "BP128766783TH",
+     "score": 0.936,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "BP128785783TH",
+     "score": 0.951,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "srv5",
+     "text": "BP128785783TH",
+     "score": 0.939,
+     "num": null,
+     "start": null,
+     "pen": null
+    }
+   ]
+  },
+  {
+   "page": 45,
+   "row": 4,
+   "cy": 264.5,
+   "initial": [],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP126786606TH",
+     "score": 0.893,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "BP:26786606TH",
+     "score": 0.841,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "BP128786606TH",
+     "score": 0.926,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "srv5",
+     "text": "B26786606TH",
+     "score": 0.885,
+     "num": null,
+     "start": null,
+     "pen": null
+    }
+   ]
+  },
+  {
+   "page": 45,
+   "row": 5,
+   "cy": 295.0,
+   "initial": [
+    {
+     "pass": "s2",
+     "num": "BP128786810TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "BP128786810TH",
+     "score": 0.989,
+     "clean": true
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "8P128786810TH",
+     "score": 0.979,
+     "num": "BP128786810TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "en5",
+     "text": "BP128786810TH",
+     "score": 0.849,
+     "num": "BP128786810TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "med6",
+     "text": "BP128786810TH",
+     "score": 0.981,
+     "num": "BP128786810TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "BP128786810TH",
+     "score": 0.973,
+     "num": "BP128786810TH",
+     "start": 2,
+     "pen": 0
+    }
+   ]
+  },
+  {
+   "page": 45,
+   "row": 7,
+   "cy": 357.0,
+   "initial": [
+    {
+     "pass": "full",
+     "num": "BP812866837TH",
+     "start": 0,
+     "pen": 1,
+     "raw": "B128/668371H",
+     "score": 0.877,
+     "clean": false
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "B128/66837IH",
+     "score": 0.838,
+     "num": "BP812866837TH",
+     "start": 0,
+     "pen": 1
+    },
+    {
+     "model": "en5",
+     "text": "BP:28/86837IH",
+     "score": 0.765,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "BP128/868371H",
+     "score": 0.873,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "srv5",
+     "text": "828/866371H",
+     "score": 0.838,
+     "num": null,
+     "start": null,
+     "pen": null
+    }
+   ]
+  },
+  {
+   "page": 45,
+   "row": 8,
+   "cy": 388.0,
+   "initial": [
+    {
+     "pass": "full",
+     "num": "BP128785845TH",
+     "start": 1,
+     "pen": 0,
+     "raw": "P128785845TH",
+     "score": 0.979,
+     "clean": false
+    },
+    {
+     "pass": "s1",
+     "num": "BP128786845TH",
+     "start": 1,
+     "pen": 0,
+     "raw": "P128786845TH",
+     "score": 0.999,
+     "clean": false
+    },
+    {
+     "pass": "s2",
+     "num": "BP128786845TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "OP128786845TH",
+     "score": 0.932,
+     "clean": true
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "P128786845TH",
+     "score": 0.987,
+     "num": "BP128786845TH",
+     "start": 1,
+     "pen": 0
+    },
+    {
+     "model": "en5",
+     "text": "P128786845TH",
+     "score": 0.932,
+     "num": "BP128786845TH",
+     "start": 1,
+     "pen": 0
+    },
+    {
+     "model": "med6",
+     "text": "AP128786845TH",
+     "score": 0.938,
+     "num": "BP128786845TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "P128786845TH",
+     "score": 0.951,
+     "num": "BP128786845TH",
+     "start": 1,
+     "pen": 0
+    }
+   ]
+  },
+  {
+   "page": 45,
+   "row": 10,
+   "cy": 449.0,
+   "initial": [],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "B1268766858TH",
+     "score": 0.803,
+     "num": "BP812687668TH",
+     "start": 0,
+     "pen": 1
+    },
+    {
+     "model": "en5",
+     "text": "BP:26766858TH",
+     "score": 0.862,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "BP:28786858TH",
+     "score": 0.873,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "srv5",
+     "text": "B:28786858TH",
+     "score": 0.851,
+     "num": null,
+     "start": null,
+     "pen": null
+    }
+   ]
+  },
+  {
+   "page": 45,
+   "row": 12,
+   "cy": 513.0,
+   "initial": [],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "2P128786585TH",
+     "score": 0.938,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "2P128786685TH",
+     "score": 0.85,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "BP128786585TH",
+     "score": 0.913,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "srv5",
+     "text": "3P128786585TH",
+     "score": 0.862,
+     "num": null,
+     "start": null,
+     "pen": null
+    }
+   ]
+  },
+  {
+   "page": 45,
+   "row": 13,
+   "cy": 543.0,
+   "initial": [],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP:28785899TH1",
+     "score": 0.85,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "BP:28786899T",
+     "score": 0.927,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "BP:28786899T1",
+     "score": 0.917,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "srv5",
+     "text": "B:28786899T1",
+     "score": 0.847,
+     "num": null,
+     "start": null,
+     "pen": null
+    }
+   ]
+  },
+  {
+   "page": 45,
+   "row": 16,
+   "cy": 638.5,
+   "initial": [
+    {
+     "pass": "s1",
+     "num": "BP128786925TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "BP128786925TH",
+     "score": 0.978,
+     "clean": true
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP128785925TH",
+     "score": 0.97,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "BP:28786925TH",
+     "score": 0.929,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "BP128785925TH",
+     "score": 0.966,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "srv5",
+     "text": "BP128786925TH",
+     "score": 0.971,
+     "num": "BP128786925TH",
+     "start": 2,
+     "pen": 0
+    }
+   ]
+  },
+  {
+   "page": 46,
+   "row": 2,
+   "cy": 196.0,
+   "initial": [],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP128787038TH",
+     "score": 0.911,
+     "num": "BP128787038TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "en5",
+     "text": "BP128787038TH",
+     "score": 0.905,
+     "num": "BP128787038TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "med6",
+     "text": "BP128787038TH",
+     "score": 0.954,
+     "num": "BP128787038TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "BP:29787038TH",
+     "score": 0.912,
+     "num": null,
+     "start": null,
+     "pen": null
+    }
+   ]
+  },
+  {
+   "page": 46,
+   "row": 3,
+   "cy": 223.0,
+   "initial": [
+    {
+     "pass": "full",
+     "num": "BP128787041TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "BP128787041TH",
+     "score": 0.926,
+     "clean": true
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "82128787041TH",
+     "score": 0.885,
+     "num": "BP128787041TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "en5",
+     "text": "B1287870≤1TH",
+     "score": 0.824,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "BP128787041TH",
+     "score": 0.926,
+     "num": "BP128787041TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "B*128707041TH",
+     "score": 0.907,
+     "num": null,
+     "start": null,
+     "pen": null
+    }
+   ]
+  },
+  {
+   "page": 46,
+   "row": 7,
+   "cy": 338.5,
+   "initial": [],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP128787065TH",
+     "score": 0.946,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "5P128787066TH",
+     "score": 0.931,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "BP128787065TH",
+     "score": 0.971,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "srv5",
+     "text": "B128787065TH",
+     "score": 0.904,
+     "num": null,
+     "start": null,
+     "pen": null
+    }
+   ]
+  },
+  {
+   "page": 46,
+   "row": 10,
+   "cy": 426.0,
+   "initial": [],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP128787:1274",
+     "score": 0.875,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "BP128787:12T4",
+     "score": 0.82,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "89126787:1271",
+     "score": 0.771,
+     "num": "BP912678712TH",
+     "start": 1,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "60128787:12T1",
+     "score": 0.739,
+     "num": null,
+     "start": null,
+     "pen": null
+    }
+   ]
+  },
+  {
+   "page": 46,
+   "row": 14,
+   "cy": 543.0,
+   "initial": [],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP128/87157TH",
+     "score": 0.953,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "BP128/87157TH",
+     "score": 0.923,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "BP128/97157TH",
+     "score": 0.97,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "srv5",
+     "text": "BP128/87157TH",
+     "score": 0.916,
+     "num": null,
+     "start": null,
+     "pen": null
+    }
+   ]
+  },
+  {
+   "page": 46,
+   "row": 17,
+   "cy": 634.0,
+   "initial": [
+    {
+     "pass": "full",
+     "num": "BP128787188TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "B9128787188TH4",
+     "score": 0.811,
+     "clean": true
+    },
+    {
+     "pass": "s1",
+     "num": "BP801287871TH",
+     "start": 0,
+     "pen": 1,
+     "raw": "B0128787189TH",
+     "score": 0.926,
+     "clean": false
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "B9128787189TH",
+     "score": 0.933,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "6°128787188T",
+     "score": 0.871,
+     "num": "BP128787188TH",
+     "start": 1,
+     "pen": 0
+    },
+    {
+     "model": "med6",
+     "text": "6912878718971",
+     "score": 0.868,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "srv5",
+     "text": "89128787189T1",
+     "score": 0.903,
+     "num": null,
+     "start": null,
+     "pen": null
+    }
+   ]
+  },
+  {
+   "page": 46,
+   "row": 19,
+   "cy": 695.75,
+   "initial": [],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "3P12878/205TH",
+     "score": 0.955,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "3P12878/205TH",
+     "score": 0.855,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "9P128787205TH",
+     "score": 0.952,
+     "num": "BP128787205TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "3P12878/205TH",
+     "score": 0.966,
+     "num": null,
+     "start": null,
+     "pen": null
+    }
+   ]
+  },
+  {
+   "page": 47,
+   "row": 1,
+   "cy": 182.5,
+   "initial": [
+    {
+     "pass": "full",
+     "num": "BP128787280TH",
+     "start": 2,
+     "pen": 1,
+     "raw": "BP12B787280TH",
+     "score": 0.972,
+     "clean": false
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP128787283TH",
+     "score": 0.975,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "BP128787280TH",
+     "score": 0.866,
+     "num": "BP128787280TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "med6",
+     "text": "BP128787280TH",
+     "score": 0.97,
+     "num": "BP128787280TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "BP128787280TH",
+     "score": 0.912,
+     "num": "BP128787280TH",
+     "start": 2,
+     "pen": 0
+    }
+   ]
+  },
+  {
+   "page": 47,
+   "row": 9,
+   "cy": 421.5,
+   "initial": [
+    {
+     "pass": "s2",
+     "num": "BP128787364TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "BP128787364TH",
+     "score": 0.961,
+     "clean": true
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "5P128787364Tr",
+     "score": 0.89,
+     "num": "BP128787364TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "en5",
+     "text": "BP128787364T",
+     "score": 0.94,
+     "num": "BP128787364TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "med6",
+     "text": "BP128787264TH",
+     "score": 0.937,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "srv5",
+     "text": "EP128787364TH",
+     "score": 0.933,
+     "num": "BP128787364TH",
+     "start": 2,
+     "pen": 0
+    }
+   ]
+  },
+  {
+   "page": 47,
+   "row": 20,
+   "cy": 766.0,
+   "initial": [],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP:28787470TH",
+     "score": 0.991,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "BP:28787470TH",
+     "score": 0.915,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "BP128787470TH",
+     "score": 0.978,
+     "num": "BP128787470TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "BP:28787470TH",
+     "score": 0.979,
+     "num": null,
+     "start": null,
+     "pen": null
+    }
+   ]
+  },
+  {
+   "page": 49,
+   "row": 2,
+   "cy": 180.5,
+   "initial": [],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "3P128787801TH",
+     "score": 0.893,
+     "num": "BP128787801TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "en5",
+     "text": "P:28787801TH",
+     "score": 0.948,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "BP:28787801TH",
+     "score": 0.951,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "srv5",
+     "text": "3P:28787801TH",
+     "score": 0.89,
+     "num": null,
+     "start": null,
+     "pen": null
+    }
+   ]
+  },
+  {
+   "page": 49,
+   "row": 8,
+   "cy": 360.5,
+   "initial": [],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP123787863TH",
+     "score": 0.964,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "BP123787863TH",
+     "score": 0.926,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "BP123787863TH",
+     "score": 0.959,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "srv5",
+     "text": "BP123187863TH",
+     "score": 0.938,
+     "num": null,
+     "start": null,
+     "pen": null
+    }
+   ]
+  },
+  {
+   "page": 49,
+   "row": 10,
+   "cy": 421.5,
+   "initial": [],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP:28787885TH",
+     "score": 0.961,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "BP:28787885TH",
+     "score": 0.891,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "BP:28787885TH",
+     "score": 0.986,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "srv5",
+     "text": "B:28787885TH",
+     "score": 0.929,
+     "num": null,
+     "start": null,
+     "pen": null
+    }
+   ]
+  },
+  {
+   "page": 49,
+   "row": 12,
+   "cy": 483.0,
+   "initial": [
+    {
+     "pass": "full",
+     "num": "BP128787903TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "3P1287879031H",
+     "score": 0.971,
+     "clean": true
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "3P1287679031H",
+     "score": 0.925,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "3P1287679031H",
+     "score": 0.991,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "3P1287879031H",
+     "score": 0.901,
+     "num": "BP128787903TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "3P1287879031H",
+     "score": 0.95,
+     "num": "BP128787903TH",
+     "start": 2,
+     "pen": 0
+    }
+   ]
+  },
+  {
+   "page": 49,
+   "row": 15,
+   "cy": 575.5,
+   "initial": [
+    {
+     "pass": "full",
+     "num": "BP128787934TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "BP128787934TH",
+     "score": 0.945,
+     "clean": true
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP128787931TH",
+     "score": 0.994,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "BP128787931TH",
+     "score": 0.932,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "BP128787931TH",
+     "score": 0.995,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "srv5",
+     "text": "BP128787931TH",
+     "score": 0.976,
+     "num": null,
+     "start": null,
+     "pen": null
+    }
+   ]
+  },
+  {
+   "page": 49,
+   "row": 24,
+   "cy": 870.5,
+   "initial": [
+    {
+     "pass": "s2",
+     "num": "BP128788033TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "BP128788033TH",
+     "score": 0.934,
+     "clean": true
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP126788033TH",
+     "score": 0.906,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "BP126788033TH",
+     "score": 0.892,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "BP128788033TH",
+     "score": 0.958,
+     "num": "BP128788033TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "BP126788033TH",
+     "score": 0.911,
+     "num": null,
+     "start": null,
+     "pen": null
+    }
+   ]
+  },
+  {
+   "page": 50,
+   "row": 2,
+   "cy": 213.75,
+   "initial": [
+    {
+     "pass": "s1",
+     "num": "BP128788064TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "3P128788064TH",
+     "score": 0.933,
+     "clean": true
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "3P128788069TH",
+     "score": 0.903,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "3P1787880647",
+     "score": 0.801,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "3P128788069TH",
+     "score": 0.912,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "srv5",
+     "text": "3P128788069TH",
+     "score": 0.925,
+     "num": null,
+     "start": null,
+     "pen": null
+    }
+   ]
+  },
+  {
+   "page": 50,
+   "row": 5,
+   "cy": 301.25,
+   "initial": [
+    {
+     "pass": "s2",
+     "num": "BP128788395TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "BP128788395TH",
+     "score": 0.962,
+     "clean": true
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP128788395TH",
+     "score": 0.955,
+     "num": "BP128788395TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "en5",
+     "text": "BP128788395TH",
+     "score": 0.827,
+     "num": "BP128788395TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "med6",
+     "text": "BP12878395TH",
+     "score": 0.937,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "srv5",
+     "text": "BP128788395TH",
+     "score": 0.906,
+     "num": "BP128788395TH",
+     "start": 2,
+     "pen": 0
+    }
+   ]
+  },
+  {
+   "page": 50,
+   "row": 6,
+   "cy": 330.5,
+   "initial": [
+    {
+     "pass": "s1",
+     "num": "BP128788104TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "3P128788104TH",
+     "score": 0.953,
+     "clean": true
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "9P126788104TH",
+     "score": 0.975,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "3P126788104TH",
+     "score": 0.914,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "BP126788104TH",
+     "score": 0.947,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "srv5",
+     "text": "9P1267881C4TH",
+     "score": 0.937,
+     "num": null,
+     "start": null,
+     "pen": null
+    }
+   ]
+  },
+  {
+   "page": 50,
+   "row": 7,
+   "cy": 359.75,
+   "initial": [],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "AP128788116TH",
+     "score": 0.961,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "BP:28788116TH",
+     "score": 0.931,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "AP128788116TH",
+     "score": 0.948,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "srv5",
+     "text": "AP:28788116H",
+     "score": 0.924,
+     "num": null,
+     "start": null,
+     "pen": null
+    }
+   ]
+  },
+  {
+   "page": 50,
+   "row": 8,
+   "cy": 390.25,
+   "initial": [],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP129788121TH",
+     "score": 0.91,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "5P128788:21TH",
+     "score": 0.821,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "BP12978B121TH",
+     "score": 0.92,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "srv5",
+     "text": "BP128788121TH",
+     "score": 0.824,
+     "num": "BP128788121TH",
+     "start": 2,
+     "pen": 0
+    }
+   ]
+  },
+  {
+   "page": 50,
+   "row": 12,
+   "cy": 510.5,
+   "initial": [
+    {
+     "pass": "s1",
+     "num": "BP128788166TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "8P128788166TH",
+     "score": 0.974,
+     "clean": true
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "8P128788165TH",
+     "score": 0.985,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "8P128788166TH",
+     "score": 0.9,
+     "num": "BP128788166TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "med6",
+     "text": "8P128788165TH",
+     "score": 0.953,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "srv5",
+     "text": "8P128788166TH",
+     "score": 0.855,
+     "num": "BP128788166TH",
+     "start": 2,
+     "pen": 0
+    }
+   ]
+  },
+  {
+   "page": 50,
+   "row": 18,
+   "cy": 699.5,
+   "initial": [],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP128768223TH",
+     "score": 0.971,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "9P128788273TH",
+     "score": 0.843,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "BP128768223TH",
+     "score": 0.974,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "srv5",
+     "text": "BP128768223TH",
+     "score": 0.888,
+     "num": null,
+     "start": null,
+     "pen": null
+    }
+   ]
+  },
+  {
+   "page": 51,
+   "row": 1,
+   "cy": 166.5,
+   "initial": [],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP128788309TH",
+     "score": 0.953,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "BP128788309T",
+     "score": 0.822,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "BP128788309TH",
+     "score": 0.943,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "srv5",
+     "text": "BP128788308TH",
+     "score": 0.827,
+     "num": "BP128788308TH",
+     "start": 2,
+     "pen": 0
+    }
+   ]
+  },
+  {
+   "page": 51,
+   "row": 2,
+   "cy": 193.5,
+   "initial": [],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP128788311TH",
+     "score": 0.936,
+     "num": "BP128788311TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "en5",
+     "text": "BP12888311TH",
+     "score": 0.727,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "BP128789311TH",
+     "score": 0.852,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "srv5",
+     "text": "P128789311T4",
+     "score": 0.881,
+     "num": null,
+     "start": null,
+     "pen": null
+    }
+   ]
+  },
+  {
+   "page": 51,
+   "row": 5,
+   "cy": 278.5,
+   "initial": [],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP1287883≤2TH",
+     "score": 0.895,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "BP128783-2TH",
+     "score": 0.757,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "BP1287883<2TH1",
+     "score": 0.968,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "srv5",
+     "text": "P1287883<2TH",
+     "score": 0.897,
+     "num": null,
+     "start": null,
+     "pen": null
+    }
+   ]
+  },
+  {
+   "page": 51,
+   "row": 6,
+   "cy": 307.0,
+   "initial": [
+    {
+     "pass": "full",
+     "num": "BP212878856TH",
+     "start": 1,
+     "pen": 0,
+     "raw": "82128788561",
+     "score": 0.834,
+     "clean": false
+    },
+    {
+     "pass": "s1",
+     "num": "BP128788356TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "8P128788356TH4",
+     "score": 0.807,
+     "clean": true
+    },
+    {
+     "pass": "s2",
+     "num": "BP128788356TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "BP128788356TH",
+     "score": 0.914,
+     "clean": true
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "8P128788356H",
+     "score": 0.865,
+     "num": "BP128788356TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "en5",
+     "text": "8P12878835674",
+     "score": 0.754,
+     "num": "BP128788356TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "med6",
+     "text": "801287883561",
+     "score": 0.844,
+     "num": "BP128788356TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "801287883561H",
+     "score": 0.743,
+     "num": "BP128788356TH",
+     "start": 2,
+     "pen": 0
+    }
+   ]
+  },
+  {
+   "page": 51,
+   "row": 7,
+   "cy": 335.0,
+   "initial": [],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP:287083631H",
+     "score": 0.78,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "BP:28836011",
+     "score": 0.775,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "BP12878836011",
+     "score": 0.876,
+     "num": "BP128788360TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "BP12878836011",
+     "score": 0.787,
+     "num": "BP128788360TH",
+     "start": 2,
+     "pen": 0
+    }
+   ]
+  },
+  {
+   "page": 51,
+   "row": 8,
+   "cy": 364.0,
+   "initial": [],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP128768373TH",
+     "score": 0.919,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "6P1287683737",
+     "score": 0.893,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "6P128768173TH",
+     "score": 0.955,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "srv5",
+     "text": "6P128788173TH",
+     "score": 0.83,
+     "num": null,
+     "start": null,
+     "pen": null
+    }
+   ]
+  },
+  {
+   "page": 51,
+   "row": 11,
+   "cy": 451.5,
+   "initial": [
+    {
+     "pass": "s1",
+     "num": "BP128788400TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "FP1287884001",
+     "score": 0.909,
+     "clean": true
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP128788403T",
+     "score": 0.923,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "6P128788403",
+     "score": 0.902,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "8P1287804031",
+     "score": 0.855,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "srv5",
+     "text": "BP128788403T1",
+     "score": 0.851,
+     "num": null,
+     "start": null,
+     "pen": null
+    }
+   ]
+  },
+  {
+   "page": 51,
+   "row": 12,
+   "cy": 482.0,
+   "initial": [],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP12878813TH",
+     "score": 0.856,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "5:128788113TH",
+     "score": 0.811,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "BP12878813TH",
+     "score": 0.966,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "srv5",
+     "text": "8128788113TH",
+     "score": 0.888,
+     "num": null,
+     "start": null,
+     "pen": null
+    }
+   ]
+  },
+  {
+   "page": 51,
+   "row": 15,
+   "cy": 571.5,
+   "initial": [
+    {
+     "pass": "s1",
+     "num": "BP128788444TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "8P1287884441H",
+     "score": 0.883,
+     "clean": true
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "8P:2878844TH",
+     "score": 0.95,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "8P:28788444TH",
+     "score": 0.892,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "BP:2878B444TH",
+     "score": 0.93,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "srv5",
+     "text": "8:287884441H",
+     "score": 0.832,
+     "num": null,
+     "start": null,
+     "pen": null
+    }
+   ]
+  },
+  {
+   "page": 51,
+   "row": 16,
+   "cy": 603.5,
+   "initial": [
+    {
+     "pass": "full",
+     "num": "BP128788458TH",
+     "start": 2,
+     "pen": 0,
+     "raw": "3P128788458TH",
+     "score": 0.958,
+     "clean": true
+    }
+   ],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "P128788458TH",
+     "score": 0.973,
+     "num": "BP128788458TH",
+     "start": 1,
+     "pen": 0
+    },
+    {
+     "model": "en5",
+     "text": "P1287881581",
+     "score": 0.865,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "3P128788458TH",
+     "score": 0.962,
+     "num": "BP128788458TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "P128788458TH",
+     "score": 0.94,
+     "num": "BP128788458TH",
+     "start": 1,
+     "pen": 0
+    }
+   ]
+  },
+  {
+   "page": 51,
+   "row": 21,
+   "cy": 762.5,
+   "initial": [],
+   "rec": [
+    {
+     "model": "small6",
+     "text": "BP128528517TH",
+     "score": 0.966,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "en5",
+     "text": "BP128526617TH",
+     "score": 0.953,
+     "num": null,
+     "start": null,
+     "pen": null
+    },
+    {
+     "model": "med6",
+     "text": "BP128528617TH",
+     "score": 0.941,
+     "num": "BP128528617TH",
+     "start": 2,
+     "pen": 0
+    },
+    {
+     "model": "srv5",
+     "text": "BP128528617TH",
+     "score": 0.957,
+     "num": "BP128528617TH",
+     "start": 2,
+     "pen": 0
+    }
+   ]
+  }
+ ],
+ "elapsed": 201.82750916481018
+}

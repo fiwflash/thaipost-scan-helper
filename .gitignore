@@ -1,7 +1,4 @@
-﻿# Local outputs that may contain real customer/tracking data
-/output/
-/ocr/raw/
-*.pdf
+﻿# OCR Studio local project sidecars
 *.ocrstudio.json
 
 # Python

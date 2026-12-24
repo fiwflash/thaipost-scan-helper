@@ -6,7 +6,7 @@ Public repo: <https://github.com/fiwflash/thaipost-scan-helper>
 - **`ThaiPost_ScanHelper.exe`** (~1 MB) — ตัวยิงเลข/Enter แทนคีย์บอร์ด (ไฟล์เดียว ไม่ต้องติดตั้ง)
 - **`ThaiPost_OCR_Studio.exe`** (~180 MB) — โปรแกรม OCR แยกสำหรับเปิด PDF, ลากกรอบ crop (หยาบ/ละเอียดรายหน้า), อ่านข้อความ และเทียบกับต้นฉบับ (ดูหัวข้อ "OCR Studio" ด้านล่าง)
 
-> ไฟล์ข้อมูลจริง (`output/`, `ocr/raw/`, `*.pdf`) ถูกใส่ใน `.gitignore` ไม่ได้ commit ขึ้น public repo
+> ไฟล์ตัวอย่าง 52 หน้า (`samples/PTM-20261119-0231_52pages.pdf`) และผลลัพธ์ OCR (`output/`, `ocr/raw/`) ถูก commit ไว้ใน public repo นี้ด้วยตามคำขอ — ภายในมีเลขพัสดุจริงและข้อมูลในเอกสาร โปรดระวังก่อนนำไปเผยแพร่ต่อ
 
 โปรแกรมไฟล์เดียวสำหรับช่วย **พิมพ์เลขพัสดุ + Enter วนซ้ำแบบเครื่องสแกนบาร์โค้ด** ในหน้า
 `https://pus.thailandpost.com/W12/eparcel.php` โดยไม่ยุ่งกับเบราว์เซอร์
@@ -116,11 +116,15 @@ Public repo: <https://github.com/fiwflash/thaipost-scan-helper>
 
 ```
 ThaiPost_ScanHelper.exe        # ไฟล์แจก (build output)
-build.ps1                      # คอมไพล์ใหม่เป็น exe
+ThaiPost_OCR_Studio.exe        # OCR Studio (ไม่เก็บใน git เพราะ > 100 MB; ดู GitHub Release)
+build.ps1                      # คอมไพล์ ScanHelper ใหม่
+build_ocr_studio.ps1           # คอมไพล์ OCR Studio ใหม่
+samples\                       # PDF ตัวอย่าง 52 หน้า
+output\                        # ผลลัพธ์ OCR ของไฟล์ตัวอย่าง (txt/csv)
 src\ThaiPost_ScanHelper.ahk    # ซอร์ส AutoHotkey v2
-tests\run_all.ps1              # รันชุดทดสอบ (เปิด Chrome หน้าเว็บจำลองชั่วคราว)
-tests\drive_tests.ahk          # ตัวขับการทดสอบ GUI
-tests\scan_server.py           # เซิร์ฟเวอร์หน้าเว็บจำลองสำหรับทดสอบ
+ocr\                           # OCR pipeline (RapidOCR) + raw caches
+ocr_studio\                    # OCR Studio (crop + compare) source
+tests\                         # ชุดทดสอบ
 ```
 
 - คอมไพล์: `powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1` (ต้องมี AutoHotkey v2 + Ahk2Exe)
