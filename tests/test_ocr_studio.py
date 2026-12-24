@@ -95,6 +95,66 @@ class ImageFilterTests(unittest.TestCase):
         self.assertIs(core.apply_image_filter(img, "unknown"), img)
 
 
+class DocumentInputTests(unittest.TestCase):
+    def test_image_formats_multipage_and_transparency(self):
+        from PIL import features
+        with tempfile.TemporaryDirectory() as td:
+            # RGBA PNG -> transparent pixels flattened onto white
+            rgba = Image.new("RGBA", (120, 80), (0, 0, 0, 0))
+            draw = ImageDraw.Draw(rgba)
+            draw.rectangle((10, 10, 50, 30), fill=(0, 0, 0, 255))
+            png = os.path.join(td, "a.png")
+            rgba.save(png)
+            doc = core.open_document(png)
+            self.assertIsInstance(doc, core.ImageDocument)
+            self.assertEqual(doc.page_count, 1)
+            img = core.render_page_rgb(doc, 0, 72)   # dpi ignored for images
+            self.assertEqual((img.size, img.mode), ((120, 80), "RGB"))
+            self.assertEqual(img.getpixel((0, 0)), (255, 255, 255))
+            self.assertEqual(img.getpixel((20, 20)), (0, 0, 0))
+            doc.close()
+
+            rgb = Image.new("RGB", (64, 48), (10, 20, 30))
+            formats = [("jpg", "JPEG"), ("bmp", "BMP")]
+            if features.check("webp"):
+                formats.append(("webp", "WEBP"))
+            for ext, _fmt in formats:
+                p = os.path.join(td, "a." + ext)
+                rgb.save(p)
+                d = core.open_document(p)
+                self.assertEqual(d.page_count, 1)
+                out = core.render_page_rgb(d, 0, 300)
+                self.assertEqual(out.size, rgb.size)
+                d.close()
+
+            # Multi-page TIFF -> one page per frame
+            p1 = Image.new("RGB", (40, 30), "red")
+            p2 = Image.new("RGB", (50, 35), "blue")
+            tif = os.path.join(td, "multi.tiff")
+            p1.save(tif, save_all=True, append_images=[p2])
+            d = core.open_document(tif)
+            self.assertEqual(d.page_count, 2)
+            self.assertEqual(core.render_page_rgb(d, 0).size, (40, 30))
+            page2 = core.render_page_rgb(d, 1)
+            self.assertEqual(page2.size, (50, 35))
+            self.assertEqual(page2.getpixel((5, 5)), (0, 0, 255))
+            d.close()
+
+    def test_jpeg_exif_orientation_is_applied(self):
+        with tempfile.TemporaryDirectory() as td:
+            img = Image.new("RGB", (120, 80), "white")
+            # Fill right half black so rotation direction is visible
+            ImageDraw.Draw(img).rectangle((60, 0, 119, 79), fill="black")
+            exif = Image.Exif()
+            exif[274] = 6   # rotate 90 CW on display
+            p = os.path.join(td, "rot.jpg")
+            img.save(p, exif=exif)
+            d = core.open_document(p)
+            out = core.render_page_rgb(d, 0)
+            self.assertEqual(out.size, (80, 120))
+            d.close()
+
+
 class TrackingAndGeminiTests(unittest.TestCase):
     def _line(self, text, score=0.9):
         return core.TextLine(text=text, score=score,
@@ -442,6 +502,23 @@ class OcrEngineTests(unittest.TestCase):
                                        scale_mode="1", on_result=lambda r: got.append(r))
             self.assertEqual(len(results), 1)
             self.assertIs(got[0], results[0])
+            joined = "".join("".join(l.text.split()) for l in results[0].lines).upper()
+            self.assertIn("BP128788311TH", joined)
+
+    def test_image_file_run_job(self):
+        img = Image.new("RGB", (800, 220), "white")
+        draw = ImageDraw.Draw(img)
+        try:
+            font = ImageFont.truetype(os.path.join(os.environ.get("WINDIR", r"C:\Windows"), "Fonts", "arial.ttf"), 52)
+        except Exception:
+            self.skipTest("arial.ttf not found")
+        draw.text((30, 60), "BP128788311TH", fill="black", font=font)
+        with tempfile.TemporaryDirectory() as td:
+            png = os.path.join(td, "scan.png")
+            img.save(png)
+            results = core.run_ocr_job(png, [(0, (0.0, 0.0, 1.0, 1.0))], lang="latin", dpi=150,
+                                       scale_mode="1")
+            self.assertEqual(len(results), 1)
             joined = "".join("".join(l.text.split()) for l in results[0].lines).upper()
             self.assertIn("BP128788311TH", joined)
 

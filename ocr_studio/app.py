@@ -4,7 +4,7 @@ Run from source:
     python ocr_studio/app.py [some.pdf]
 
 Workflow:
-  1) Open a scanned PDF.
+  1) Open a scanned PDF or an image file (PNG/JPG/BMP/TIFF/WEBP/GIF).
   2) Crop tab: drag a rectangle on the page; click "use this crop for all pages"
      to make it the rough template. Per-page overrides can be drawn on any page.
   3) Run OCR on the current page or the whole file.
@@ -42,7 +42,7 @@ class OCRStudioApp(tk.Tk):
 
     def __init__(self):
         super().__init__()
-        self.title("ThaiPost OCR Studio - เลือกกรอบแล้วอ่านข้อความจาก PDF")
+        self.title("ThaiPost OCR Studio - เลือกกรอบแล้วอ่านข้อความจาก PDF/รูปภาพ")
         # Fit to the available screen (works on 1366x768 laptops and larger screens).
         sw, sh = self.winfo_screenwidth(), self.winfo_screenheight()
         win_w = min(1320, max(960, sw - 80))
@@ -133,7 +133,7 @@ class OCRStudioApp(tk.Tk):
         # ---------------- top toolbar
         top = ttk.Frame(self, padding=(10, 8, 10, 4))
         top.pack(fill="x")
-        self.btn_open = ttk.Button(top, text="เปิด PDF...", command=self.open_pdf_dialog)
+        self.btn_open = ttk.Button(top, text="เปิดไฟล์...", command=self.open_pdf_dialog)
         self.btn_open.pack(side="left")
         self.file_label = ttk.Label(top, text="ยังไม่ได้เปิดไฟล์", foreground="#475569")
         self.file_label.pack(side="left", padx=(10, 16))
@@ -186,7 +186,7 @@ class OCRStudioApp(tk.Tk):
         # ---------------- bottom status bar
         bottom = ttk.Frame(self, padding=(10, 6, 10, 8))
         bottom.pack(fill="x")
-        self.status_var = tk.StringVar(value="เปิดไฟล์ PDF เพื่อเริ่มต้น")
+        self.status_var = tk.StringVar(value="เปิดไฟล์ PDF หรือรูปภาพเพื่อเริ่มต้น")
         ttk.Label(bottom, textvariable=self.status_var, foreground="#334155").pack(side="left", padx=(0, 10))
         self.progress = ttk.Progressbar(bottom, mode="determinate", length=280)
         self.progress.pack(side="right")
@@ -257,6 +257,10 @@ class OCRStudioApp(tk.Tk):
         self.res_page_label = ttk.Label(bar, text="หน้า - / -", width=14, anchor="center")
         self.res_page_label.pack(side="left", padx=4)
         ttk.Button(bar, text="หน้าถัดไป ▶", command=lambda: self.go_page(1)).pack(side="left")
+        self.btn_suspect_prev = ttk.Button(bar, text="⚠ ก่อนหน้า", command=lambda: self.jump_suspect(-1))
+        self.btn_suspect_prev.pack(side="left", padx=(12, 0))
+        self.btn_suspect_next = ttk.Button(bar, text="⚠ ถัดไป (F8)", command=lambda: self.jump_suspect(1))
+        self.btn_suspect_next.pack(side="left", padx=(4, 0))
 
         self.btn_csv = ttk.Button(bar, text="บันทึก .csv", command=self.export_csv)
         self.btn_csv.pack(side="right")
@@ -264,7 +268,8 @@ class OCRStudioApp(tk.Tk):
         self.btn_txt.pack(side="right", padx=(0, 6))
         self.btn_copy = ttk.Button(bar, text="คัดลอกข้อความทั้งหมด", command=self.copy_all_text)
         self.btn_copy.pack(side="right", padx=(0, 6))
-        self._busy_widgets.extend([self.btn_csv, self.btn_txt, self.btn_copy])
+        self._busy_widgets.extend([self.btn_csv, self.btn_txt, self.btn_copy,
+                                   self.btn_suspect_prev, self.btn_suspect_next])
 
         ai_bar = ttk.Frame(tab, padding=(0, 2, 0, 2))
         ai_bar.pack(fill="x")
@@ -346,6 +351,10 @@ class OCRStudioApp(tk.Tk):
         ysb.pack(side="right", fill="y")
         self.result_tree.bind("<<TreeviewSelect>>", self._on_result_row_select)
         self.result_tree.bind("<Double-1>", self._on_result_tree_double_click)
+        self.result_tree.bind("<Return>", self._on_result_tree_edit_key)
+        self.result_tree.bind("<F2>", self._on_result_tree_edit_key)
+        self.bind("<F8>", self._on_result_f8_next)
+        self.bind("<Shift-F8>", self._on_result_f8_prev)
         self.result_detail_var = tk.StringVar(value="")
         ttk.Label(tree_frame, textvariable=self.result_detail_var, foreground="#334155",
                   wraplength=430, justify="left").pack(anchor="w", pady=(6, 0))
@@ -361,9 +370,15 @@ class OCRStudioApp(tk.Tk):
     def open_pdf_dialog(self):
         if self._busy():
             return
+        image_patterns = " ".join("*" + ext for ext in core.IMAGE_EXTENSIONS)
         path = filedialog.askopenfilename(
-            parent=self, title="เลือกไฟล์ PDF",
-            filetypes=[("PDF", "*.pdf"), ("ทุกไฟล์", "*.*")],
+            parent=self, title="เลือกไฟล์ PDF หรือรูปภาพ",
+            filetypes=[
+                ("PDF หรือรูปภาพ", "*.pdf " + image_patterns),
+                ("PDF", "*.pdf"),
+                ("รูปภาพ", image_patterns),
+                ("ทุกไฟล์", "*.*"),
+            ],
         )
         if path:
             self.open_path(path)
@@ -372,9 +387,9 @@ class OCRStudioApp(tk.Tk):
         if self._busy():
             return
         try:
-            doc = core.open_pdf(path)
+            doc = core.open_document(path)
             if doc.page_count <= 0:
-                raise RuntimeError("PDF has no pages")
+                raise RuntimeError("File has no pages")
         except Exception as exc:
             messagebox.showerror("เปิดไฟล์ไม่สำเร็จ", "%s\n\n%s" % (path, exc), parent=self)
             return
@@ -414,7 +429,8 @@ class OCRStudioApp(tk.Tk):
     def _set_page_controls_enabled(self, enabled: bool):
         for w in (self.btn_apply_all, self.btn_clear_override, self.btn_clear_all,
                   self.btn_ocr_page, self.btn_ocr_all, self.btn_apply_numbers,
-                  self.btn_gemini_page, self.btn_gemini_all):
+                  self.btn_gemini_page, self.btn_gemini_all,
+                  self.btn_suspect_prev, self.btn_suspect_next):
             try:
                 w.configure(state="normal" if enabled else "disabled")
             except Exception:
@@ -516,7 +532,7 @@ class OCRStudioApp(tk.Tk):
         if self.doc is None or self.preview_pil is None:
             self._crop_view = None
             cw, ch = max(1, c.winfo_width()), max(1, c.winfo_height())
-            c.create_text(cw // 2, ch // 2, text="เปิดไฟล์ PDF แล้วลากกรอบบนภาพเพื่อกำหนดพื้นที่ที่ต้องการอ่าน",
+            c.create_text(cw // 2, ch // 2, text="เปิดไฟล์ PDF หรือรูปภาพ แล้วลากกรอบบนภาพเพื่อกำหนดพื้นที่ที่ต้องการอ่าน",
                           fill="#94a3b8", font=("Segoe UI", 13))
             return
         cw, ch = c.winfo_width(), c.winfo_height()
@@ -702,13 +718,13 @@ class OCRStudioApp(tk.Tk):
 
     def ocr_current_page(self):
         if self.doc is None:
-            messagebox.showinfo("ยังไม่ได้เปิดไฟล์", "กรุณาเปิดไฟล์ PDF ก่อน", parent=self)
+            messagebox.showinfo("ยังไม่ได้เปิดไฟล์", "กรุณาเปิดไฟล์ PDF หรือรูปภาพก่อน", parent=self)
             return
         self.start_ocr([self.current_page])
 
     def ocr_all(self):
         if self.doc is None:
-            messagebox.showinfo("ยังไม่ได้เปิดไฟล์", "กรุณาเปิดไฟล์ PDF ก่อน", parent=self)
+            messagebox.showinfo("ยังไม่ได้เปิดไฟล์", "กรุณาเปิดไฟล์ PDF หรือรูปภาพก่อน", parent=self)
             return
         self.start_ocr(list(range(self.page_count)))
 
@@ -849,7 +865,7 @@ class OCRStudioApp(tk.Tk):
         if self._busy():
             return
         if self.doc is None:
-            messagebox.showinfo("ยังไม่ได้เปิดไฟล์", "กรุณาเปิดไฟล์ PDF และ OCR ก่อน", parent=self)
+            messagebox.showinfo("ยังไม่ได้เปิดไฟล์", "กรุณาเปิดไฟล์ PDF หรือรูปภาพ และ OCR ก่อน", parent=self)
             return
         if self.current_page not in self.results:
             messagebox.showinfo("ยังไม่มีผล OCR", "หน้านี้ยังไม่ได้ OCR — กด OCR หน้านี้หรือทุกหน้าก่อน แล้วจึงให้ Gemini ตรวจ", parent=self)
@@ -1209,8 +1225,9 @@ class OCRStudioApp(tk.Tk):
         lang_label = core.ENGINE_LABELS.get(res.lang, res.lang)
         self.result_state_var.set(
             "%d บรรทัด · %s · DPI %d · ขยาย %gx · %.1f วิ · กรอบ X %.1f–%.1f%%, Y %.1f–%.1f%%\n"
-            "ดับเบิลคลิกช่องข้อความเพื่อแก้ไข · ล้อเมาส์บนภาพเพื่อซูม · ลากบนภาพเพื่อเลื่อนตอนซูม · "
-            "เลือกตัวกรองภาพเพื่อให้ตัวอักษรชัดขึ้น · คลิกบรรทัดเพื่อซูมตามบรรทัด"
+            "แก้ไข: ดับเบิลคลิก หรือ F2/Enter · F8 = จุดที่น่าสงสัยถัดไป (Shift+F8 = ก่อนหน้า) · "
+            "ในช่องแก้ไข: Enter = บันทึก+ไปต่อ, Shift+Enter = บันทึก+ย้อนกลับ, Esc = ยกเลิก\n"
+            "ล้อเมาส์บนภาพเพื่อซูม · ลากบนภาพเพื่อเลื่อนตอนซูม · เลือกตัวกรองภาพเพื่อให้ตัวอักษรชัดขึ้น · คลิกบรรทัดเพื่อซูมตามบรรทัด"
             % (len(res.lines), lang_label, res.dpi, res.scale, res.elapsed,
                res.rect[0] * 100, res.rect[2] * 100, res.rect[1] * 100, res.rect[3] * 100)
         )
@@ -1306,7 +1323,7 @@ class OCRStudioApp(tk.Tk):
             self._result_view = None
             text = "ผลการอ่านจะแสดงที่นี่หลังจาก OCR เสร็จ\nคลิกข้อความทางขวาเพื่อไฮไลต์ตำแหน่งในภาพต้นฉบับ"
             if self.doc is None:
-                text = "เปิดไฟล์ PDF เพื่อเริ่มต้น"
+                text = "เปิดไฟล์ PDF หรือรูปภาพเพื่อเริ่มต้น"
             c.create_text(cw // 2, ch // 2, text=text, fill="#94a3b8", font=("Segoe UI", 12), justify="center")
             return
         if cw < 20 or ch < 20:
@@ -1586,6 +1603,85 @@ class OCRStudioApp(tk.Tk):
             )
         self._draw_result_canvas()
 
+    # ------------------------------------------------------------------ suspect navigation / quick edit
+    @staticmethod
+    def _is_suspect_line(ln) -> bool:
+        status = getattr(ln, "status", "")
+        if status == "suspect":
+            return True
+        return (not status) and ln.score < 0.7
+
+    def _suspect_positions(self):
+        """Return sorted [(page0, line1), ...] for suspect / unreviewed low-confidence rows."""
+        positions = []
+        for p in sorted(self.results.keys()):
+            res = self.results[p]
+            for i, ln in enumerate(res.lines, 1):
+                if self._is_suspect_line(ln):
+                    positions.append((p, i))
+        return positions
+
+    def _select_result_line(self, line_no: int):
+        self._selected_line = line_no
+        iid = str(line_no)
+        if self.result_tree.exists(iid):
+            self.result_tree.selection_set(iid)
+            self.result_tree.focus(iid)
+            self.result_tree.see(iid)
+        self._update_result_detail()
+        self._draw_result_canvas()
+        self._auto_zoom_to_selected()
+
+    def jump_suspect(self, step: int = 1):
+        """Jump to next/previous suspect row (wraps around, across pages)."""
+        if self.doc is None:
+            return
+        if self._edit_entry is not None:
+            self._commit_result_edit()
+        positions = self._suspect_positions()
+        if not positions:
+            self.status_var.set("ไม่พบจุดที่น่าสงสัย (แถวสีแดง หรือแถวที่ยังไม่ตรวจและความมั่นใจ < 0.7)")
+            try:
+                self.bell()
+            except Exception:
+                pass
+            return
+        cur = (self.current_page, self._selected_line or 0)
+        if step >= 0:
+            candidates = [pos for pos in positions if pos > cur]
+            target = candidates[0] if candidates else positions[0]
+        else:
+            candidates = [pos for pos in positions if pos < cur]
+            target = candidates[-1] if candidates else positions[-1]
+        page, line_no = target
+        if self.notebook.index("current") != 1:
+            self.notebook.select(self.tab_results)
+        if page != self.current_page:
+            self.show_page(page)
+        self._select_result_line(line_no)
+        idx = positions.index(target) + 1
+        self.status_var.set(
+            "จุดที่น่าสงสัย #%d หน้า %d (%d/%d) · F8 ถัดไป · Shift+F8 ก่อนหน้า · F2/Enter แก้ไข"
+            % (line_no, page + 1, idx, len(positions))
+        )
+
+    def _on_result_f8_next(self, _event=None):
+        self.jump_suspect(1)
+        return "break"
+
+    def _on_result_f8_prev(self, _event=None):
+        self.jump_suspect(-1)
+        return "break"
+
+    def _on_result_tree_edit_key(self, _event=None):
+        if self._busy():
+            return "break"
+        sel = self.result_tree.selection()
+        iid = sel[0] if sel else None
+        if iid:
+            self._start_result_edit(iid)
+        return "break"
+
     # ------------------------------------------------------------------ inline edit
     def _on_result_tree_double_click(self, event):
         if self._busy():
@@ -1622,14 +1718,24 @@ class OCRStudioApp(tk.Tk):
         entry.selection_range(0, "end")
         entry.icursor("end")
         entry.focus_set()
-        entry.bind("<Return>", self._on_edit_commit_event)
-        entry.bind("<KP_Enter>", self._on_edit_commit_event)
+        entry.bind("<Return>", self._on_edit_commit_next_event)
+        entry.bind("<KP_Enter>", self._on_edit_commit_next_event)
+        entry.bind("<Shift-Return>", self._on_edit_commit_prev_event)
+        entry.bind("<Shift-KP_Enter>", self._on_edit_commit_prev_event)
         entry.bind("<Escape>", self._on_edit_cancel_event)
         entry.bind("<FocusOut>", self._on_edit_focus_out)
         self._edit_entry = entry
 
     def _on_edit_commit_event(self, _event=None):
         self._commit_result_edit()
+        return "break"
+
+    def _on_edit_commit_next_event(self, _event=None):
+        self._commit_result_edit(advance=1)
+        return "break"
+
+    def _on_edit_commit_prev_event(self, _event=None):
+        self._commit_result_edit(advance=-1)
         return "break"
 
     def _on_edit_cancel_event(self, _event=None):
@@ -1639,7 +1745,7 @@ class OCRStudioApp(tk.Tk):
     def _on_edit_focus_out(self, _event=None):
         self._commit_result_edit()
 
-    def _commit_result_edit(self):
+    def _commit_result_edit(self, advance: int = 0):
         entry, var, iid, idx = self._edit_entry, self._edit_var, self._edit_iid, self._edit_index
         if entry is None:
             return
@@ -1693,6 +1799,8 @@ class OCRStudioApp(tk.Tk):
             self.result_tree.focus_set()
         except Exception:
             pass
+        if advance:
+            self.jump_suspect(advance)
 
     def _cancel_result_edit(self):
         entry = self._edit_entry

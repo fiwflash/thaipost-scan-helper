@@ -252,14 +252,82 @@ def save_sidecar(pdf_path: str, plan: CropPlan) -> bool:
 
 
 # ---------------------------------------------------------------------------
-# PDF rendering / crops
+# Document input (PDF or images) / rendering / crops
 # ---------------------------------------------------------------------------
+IMAGE_EXTENSIONS = (".png", ".jpg", ".jpeg", ".bmp", ".tif", ".tiff", ".webp", ".gif")
+
+
+class ImageDocument:
+    """Read-only multi-page document over an image file (multi-page TIFF/GIF supported).
+
+    dpi is ignored for image files: they already are pixels, so the native
+    resolution is used directly (no fake upscaling on open).
+    """
+
+    def __init__(self, path: str):
+        self.path = path
+        with Image.open(path) as im:
+            self.page_count = max(1, int(getattr(im, "n_frames", 1) or 1))
+            self.width, self.height = im.size
+            self.mode = im.mode
+            self.format = im.format
+
+    def render_page(self, page_index: int, dpi: int = 200) -> Image.Image:
+        idx = max(0, min(self.page_count - 1, int(page_index)))
+        with Image.open(self.path) as im:
+            if idx:
+                try:
+                    im.seek(idx)
+                except Exception:
+                    pass
+            im = ImageOps.exif_transpose(im)
+            if im.mode == "P":
+                im = im.convert("RGBA")
+            if im.mode in ("RGBA", "LA"):
+                rgba = im.convert("RGBA")
+                bg = Image.new("RGB", rgba.size, "white")
+                bg.paste(rgba.convert("RGB"), mask=rgba.getchannel("A"))
+                return bg
+            return im.convert("RGB")
+
+    def close(self) -> None:
+        pass
+
+
+def is_image_path(path: str) -> bool:
+    return os.path.splitext(str(path))[1].lower() in IMAGE_EXTENSIONS
+
+
 def open_pdf(path: str):
     return pymupdf.open(path)
 
 
+def open_document(path: str):
+    """Open a PDF or a supported image file (PNG/JPG/BMP/TIFF/WEBP/GIF)."""
+    if is_image_path(path):
+        try:
+            return ImageDocument(path)
+        except Exception as img_exc:
+            try:
+                return open_pdf(path)
+            except Exception:
+                raise img_exc
+    try:
+        return open_pdf(path)
+    except Exception as pdf_exc:
+        try:
+            return ImageDocument(path)
+        except Exception:
+            raise pdf_exc
+
+
 def render_page_rgb(doc, page_index: int, dpi: int = 200) -> Image.Image:
-    """Render a 0-based PDF page at the given DPI as an RGB PIL image."""
+    """Render a 0-based page at the given DPI as an RGB PIL image.
+
+    PDF pages are rendered at dpi; ImageDocument pages keep native pixels.
+    """
+    if isinstance(doc, ImageDocument):
+        return doc.render_page(page_index, dpi)
     pix = doc[page_index].get_pixmap(dpi=int(dpi), alpha=False)
     arr = np.frombuffer(pix.samples, dtype=np.uint8).reshape(pix.height, pix.width, pix.n)[:, :, :3]
     return Image.fromarray(arr.copy(), "RGB")
@@ -905,9 +973,9 @@ def run_ocr_job(pdf_path: str, jobs: List[Tuple[int, Rect]], lang: str = "latin"
                 on_result: Optional[Callable[[PageResult], None]] = None,
                 on_progress: Optional[Callable[[int, int, str], None]] = None,
                 cancel_event=None) -> List[PageResult]:
-    """OCR a list of (0-based page, normalized rect). Creates its own PDF handle + engine."""
+    """OCR a list of (0-based page, normalized rect). Creates its own document handle + engine."""
     results: List[PageResult] = []
-    doc = open_pdf(pdf_path)
+    doc = open_document(pdf_path)
     total = len(jobs)
     try:
         if on_progress:

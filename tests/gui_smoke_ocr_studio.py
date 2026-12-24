@@ -13,7 +13,7 @@ import sys
 import tempfile
 import time
 
-from PIL import ImageGrab
+from PIL import Image, ImageDraw, ImageFont, ImageGrab
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "ocr_studio"))
@@ -432,6 +432,45 @@ def main():
         assert sent_items and all(p == 1 for p, _l, _t in sent_items), {p for p, _l, _t in sent_items}
         assert len(sent_items) == len(app.results[0].lines)
         print("skip reviewed OK")
+
+        # --- Quick suspect navigation + keyboard edit flow
+        assert app.result_tree.bind("<Return>") and app.result_tree.bind("<F2>")
+        assert app.bind("<F8>") and app.bind("<Shift-F8>")
+        p1 = app.results[0]
+        p1.lines[0].status = "suspect"
+        p1.lines[0].issues = "test suspect"
+        positions = app._suspect_positions()
+        assert positions == [(0, 1), (1, 2)], positions
+        app.show_page(1)
+        pump(app, 0.2)
+        app.jump_suspect(1)
+        pump(app, 0.2)
+        assert (app.current_page, app._selected_line) == (1, 2), (app.current_page, app._selected_line)
+        app.jump_suspect(1)
+        pump(app, 0.2)
+        assert (app.current_page, app._selected_line) == (0, 1), (app.current_page, app._selected_line)
+        app.jump_suspect(1)
+        pump(app, 0.2)
+        assert (app.current_page, app._selected_line) == (1, 2), (app.current_page, app._selected_line)
+        app.jump_suspect(-1)
+        pump(app, 0.2)
+        assert (app.current_page, app._selected_line) == (0, 1), (app.current_page, app._selected_line)
+        app.jump_suspect(1)
+        pump(app, 0.2)
+        assert (app.current_page, app._selected_line) == (1, 2), (app.current_page, app._selected_line)
+        assert "จุดที่น่าสงสัย" in app.status_var.get(), app.status_var.get()
+        # F2/Enter starts editing the selected row; Enter saves and jumps to the next suspect
+        app._on_result_tree_edit_key()
+        pump(app, 0.2)
+        assert app._edit_entry is not None, "F2/Enter edit did not open"
+        assert app._edit_entry.bind("<Shift-Return>")
+        app._edit_var.set(valid_ok)
+        app._on_edit_commit_next_event()
+        pump(app, 0.2)
+        assert app._edit_entry is None
+        assert ln2.status == "fixed" and ln2.text == valid_ok, (ln2.status, ln2.text)
+        assert (app.current_page, app._selected_line) == (0, 1), (app.current_page, app._selected_line)
+        print("suspect navigation/edit shortcuts OK")
         print("gemini review OK")
     finally:
         core.request_gemini_review = orig_req
@@ -445,6 +484,28 @@ def main():
     assert app.plan.source(1) == "rough"
     assert 1 not in app.results and 0 in app.results
     print("clear override invalidation OK")
+
+    # --- Open a plain image file (PNG) through the GUI and OCR it
+    img_path = os.path.join(td, "scan.png")
+    im = Image.new("RGB", (760, 180), "white")
+    dr = ImageDraw.Draw(im)
+    font = ImageFont.truetype(os.path.join(os.environ.get("WINDIR", r"C:\Windows"), "Fonts", "arial.ttf"), 46)
+    dr.text((30, 50), "BP128788308TH", fill="black", font=font)
+    im.save(img_path)
+    app.open_path(img_path)
+    pump(app, 0.4)
+    assert app.page_count == 1, app.page_count
+    app.plan.apply_rough((0.0, 0.0, 1.0, 1.0))
+    app.start_ocr([0])
+    t0 = time.time()
+    while app.running and time.time() - t0 < 60:
+        app.update()
+        time.sleep(0.02)
+    pump(app, 0.3)
+    assert not app.running and 0 in app.results
+    img_joined = "".join("".join(ln.text.split()) for ln in app.results[0].lines).upper()
+    assert "BP128788308" in img_joined, img_joined
+    print("image file open + OCR OK")
 
     app.on_close()
     shutil.rmtree(td, ignore_errors=True)
