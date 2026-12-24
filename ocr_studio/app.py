@@ -13,6 +13,7 @@ Workflow:
 """
 from __future__ import annotations
 
+import math
 import os
 import queue
 import sys
@@ -35,6 +36,9 @@ class OCRStudioApp(tk.Tk):
     PREVIEW_DPI = 150
     BG_CANVAS = "#1e293b"
     ACCENT = "#2563eb"
+    RESULT_MAX_ZOOM = 12.0
+    RESULT_ZOOM_STEP = 1.15
+    AUTO_ZOOM_MAX_SCALE = 3.0        # cap auto-zoom at 300% of source pixels to avoid blur
 
     def __init__(self):
         super().__init__()
@@ -66,6 +70,18 @@ class OCRStudioApp(tk.Tk):
         self._result_view = None
         self._result_scale = 1.0
         self._selected_line = None        # 1-based line index selected in results
+        # Results original-image zoom/pan (zoom 1.0 = fit to canvas, center = image point at canvas center)
+        self._result_zoom = 1.0
+        self._result_center = None
+        self._result_drag = None          # (x0, y0, view, moved) while dragging on the result canvas
+        self._result_filter_key = "original"
+        self._result_display_pil = None   # raw crop after applying the selected display filter
+        self._result_filter_cache = {}    # filter key -> processed PIL for the current crop
+        # Inline cell editor for the recognized-text column
+        self._edit_entry = None
+        self._edit_var = None
+        self._edit_iid = None
+        self._edit_index = None
 
         # OCR job state
         self.running = False
@@ -76,6 +92,19 @@ class OCRStudioApp(tk.Tk):
         self.job_done = 0
         self.job_error = None
         self._busy_widgets = []
+
+        # Gemini review job state / settings
+        self.config = core.load_config()
+        self.ai_running = False
+        self.ai_cancel_event = threading.Event()
+        self.ai_queue = None
+        self.ai_worker = None
+        self.ai_total_batches = 0
+        self.ai_done_batches = 0
+        self.ai_error = None
+        self.ai_stats = {"ok": 0, "fixed": 0, "suspect": 0, "discard": 0, "missing": 0}
+        self.ai_model_used = None
+        self._gemini_win = None
 
         self.LANG_KEYS = ["latin", "thai"]
         self.LANG_LABELS = [core.ENGINE_LABELS[k] for k in self.LANG_KEYS]
@@ -114,7 +143,7 @@ class OCRStudioApp(tk.Tk):
         self.scale_combo.pack(side="right")
         ttk.Label(top, text="ขยายภาพ:").pack(side="right", padx=(10, 4))
         self.dpi_combo = ttk.Combobox(top, values=self.DPI_VALUES, width=5, state="readonly")
-        self.dpi_combo.set("150")
+        self.dpi_combo.set("200")
         self.dpi_combo.pack(side="right")
         ttk.Label(top, text="DPI:").pack(side="right", padx=(10, 4))
         self.lang_combo = ttk.Combobox(top, values=self.LANG_LABELS, width=28, state="readonly")
@@ -237,8 +266,26 @@ class OCRStudioApp(tk.Tk):
         self.btn_copy.pack(side="right", padx=(0, 6))
         self._busy_widgets.extend([self.btn_csv, self.btn_txt, self.btn_copy])
 
+        ai_bar = ttk.Frame(tab, padding=(0, 2, 0, 2))
+        ai_bar.pack(fill="x")
+        self.btn_gemini_page = ttk.Button(ai_bar, text="ตรวจ/ล้างด้วย Gemini (หน้านี้)", command=self.gemini_current_page)
+        self.btn_gemini_page.pack(side="left")
+        self.btn_gemini_all = ttk.Button(ai_bar, text="ทุกหน้า", command=self.gemini_all)
+        self.btn_gemini_all.pack(side="left", padx=(6, 0))
+        self.btn_gemini_settings = ttk.Button(ai_bar, text="ตั้งค่า Gemini / Prompt...", command=self.open_gemini_settings)
+        self.btn_gemini_settings.pack(side="left", padx=(6, 0))
+        self.btn_gemini_cancel = ttk.Button(ai_bar, text="ยกเลิก", command=self.cancel_gemini, state="disabled")
+        self.btn_gemini_cancel.pack(side="left", padx=(6, 0))
+        self.hide_non_barcode_var = tk.BooleanVar(value=True)
+        ttk.Checkbutton(ai_bar, text="ซ่อนแถวที่ไม่ใช่บาร์โค้ด", variable=self.hide_non_barcode_var,
+                        command=self._on_hide_non_barcode_toggle).pack(side="left", padx=(12, 0))
+        self.gemini_state_var = tk.StringVar(value="")
+        ttk.Label(ai_bar, textvariable=self.gemini_state_var, foreground="#475569").pack(side="left", padx=(10, 0))
+        self._busy_widgets.extend([self.btn_gemini_page, self.btn_gemini_all, self.btn_gemini_settings])
+
         self.result_state_var = tk.StringVar(value="")
-        ttk.Label(tab, textvariable=self.result_state_var, foreground="#334155", wraplength=1000).pack(anchor="w", padx=2, pady=(2, 4))
+        ttk.Label(tab, textvariable=self.result_state_var, foreground="#334155",
+                  wraplength=1000, justify="left").pack(anchor="w", padx=2, pady=(2, 4))
 
         paned = ttk.PanedWindow(tab, orient="horizontal")
         paned.pack(fill="both", expand=True)
@@ -248,35 +295,71 @@ class OCRStudioApp(tk.Tk):
         paned.add(left, weight=3)
         paned.add(right, weight=2)
 
+        ltool = ttk.Frame(left)
+        ltool.pack(fill="x", pady=(0, 4))
+        ttk.Label(ltool, text="ตัวกรอง:").pack(side="left")
+        self.FILTER_LABELS = [label for _key, label in core.FILTER_OPTIONS]
+        self.filter_combo = ttk.Combobox(ltool, values=self.FILTER_LABELS, width=16, state="readonly")
+        self.filter_combo.current(0)
+        self.filter_combo.pack(side="left", padx=(4, 10))
+        self.filter_combo.bind("<<ComboboxSelected>>", self._on_result_filter_change)
+        self.auto_zoom_var = tk.BooleanVar(value=True)
+        ttk.Checkbutton(ltool, text="ซูมตามบรรทัด", variable=self.auto_zoom_var).pack(side="left")
+        self.btn_zoom_reset = ttk.Button(ltool, text="รีเซ็ตซูม", command=self.reset_result_zoom)
+        self.btn_zoom_reset.pack(side="right")
+        self.zoom_label = ttk.Label(ltool, text="ซูม 100%", width=10, anchor="e")
+        self.zoom_label.pack(side="right", padx=(8, 4))
+
         self.res_canvas = tk.Canvas(left, bg=self.BG_CANVAS, highlightthickness=0)
         self.res_canvas.pack(fill="both", expand=True)
         self.res_canvas.bind("<Configure>", lambda e: self._draw_result_canvas())
-        self.res_canvas.bind("<ButtonPress-1>", self._on_result_canvas_click)
+        self.res_canvas.bind("<ButtonPress-1>", self._on_result_press)
+        self.res_canvas.bind("<B1-Motion>", self._on_result_drag)
+        self.res_canvas.bind("<ButtonRelease-1>", self._on_result_release)
+        # Wheel events go to the focused widget on Windows, so listen globally and
+        # zoom only when the pointer is actually over the result image.
+        self.bind_all("<MouseWheel>", self._on_result_mousewheel)
+        self.bind_all("<Button-4>", self._on_result_mousewheel)
+        self.bind_all("<Button-5>", self._on_result_mousewheel)
 
         tree_frame = ttk.Frame(right, padding=(8, 0, 0, 0))
         tree_frame.pack(fill="both", expand=True)
-        cols = ("no", "text", "score")
-        self.result_tree = ttk.Treeview(tree_frame, columns=cols, show="headings", selectmode="browse")
+        tree_box = ttk.Frame(tree_frame)
+        tree_box.pack(fill="both", expand=True)
+        cols = ("no", "text", "status", "score")
+        self.result_tree = ttk.Treeview(tree_box, columns=cols, show="headings", selectmode="browse")
         self.result_tree.heading("no", text="#")
         self.result_tree.heading("text", text="ข้อความที่อ่านได้")
+        self.result_tree.heading("status", text="ตรวจสอบ")
         self.result_tree.heading("score", text="ความมั่นใจ")
         self.result_tree.column("no", width=42, minwidth=36, anchor="center", stretch=False)
-        self.result_tree.column("text", width=360, minwidth=160, anchor="w")
-        self.result_tree.column("score", width=82, minwidth=70, anchor="center", stretch=False)
+        self.result_tree.column("text", width=300, minwidth=150, anchor="w")
+        self.result_tree.column("status", width=102, minwidth=90, anchor="center", stretch=False)
+        self.result_tree.column("score", width=72, minwidth=60, anchor="center", stretch=False)
         self.result_tree.tag_configure("low", background="#fef3c7")
-        ysb = ttk.Scrollbar(tree_frame, orient="vertical", command=self.result_tree.yview)
+        self.result_tree.tag_configure("edited", background="#dcfce7")
+        self.result_tree.tag_configure("suspect", background="#fee2e2")
+        self.result_tree.tag_configure("discard", background="#e2e8f0", foreground="#64748b")
+        ysb = ttk.Scrollbar(tree_box, orient="vertical", command=self.result_tree.yview)
         self.result_tree.configure(yscrollcommand=ysb.set)
         self.result_tree.pack(side="left", fill="both", expand=True)
         ysb.pack(side="right", fill="y")
         self.result_tree.bind("<<TreeviewSelect>>", self._on_result_row_select)
+        self.result_tree.bind("<Double-1>", self._on_result_tree_double_click)
+        self.result_detail_var = tk.StringVar(value="")
+        ttk.Label(tree_frame, textvariable=self.result_detail_var, foreground="#334155",
+                  wraplength=430, justify="left").pack(anchor="w", pady=(6, 0))
 
     # ------------------------------------------------------------------ open PDF / page helpers
+    def _busy(self) -> bool:
+        return bool(self.running or self.ai_running)
+
     def _open_from_args(self):
         if len(sys.argv) > 1 and os.path.isfile(sys.argv[1]):
             self.open_path(sys.argv[1])
 
     def open_pdf_dialog(self):
-        if self.running:
+        if self._busy():
             return
         path = filedialog.askopenfilename(
             parent=self, title="เลือกไฟล์ PDF",
@@ -286,7 +369,7 @@ class OCRStudioApp(tk.Tk):
             self.open_path(path)
 
     def open_path(self, path: str):
-        if self.running:
+        if self._busy():
             return
         try:
             doc = core.open_pdf(path)
@@ -295,6 +378,7 @@ class OCRStudioApp(tk.Tk):
         except Exception as exc:
             messagebox.showerror("เปิดไฟล์ไม่สำเร็จ", "%s\n\n%s" % (path, exc), parent=self)
             return
+        self._commit_result_edit()
         if self.doc is not None:
             try:
                 self.doc.close()
@@ -307,8 +391,11 @@ class OCRStudioApp(tk.Tk):
         self.plan = core.load_sidecar(path)
         self.results = {}
         self._selected_line = None
+        self._reset_result_zoom()
         self.preview_pil = None
         self._result_crop_pil = None
+        self._result_display_pil = None
+        self._result_filter_cache = {}
         self._result_sig = None
         self._drag_rect = None
         self.file_label.configure(text="%s  (%d หน้า)" % (os.path.basename(path), self.page_count))
@@ -326,7 +413,8 @@ class OCRStudioApp(tk.Tk):
 
     def _set_page_controls_enabled(self, enabled: bool):
         for w in (self.btn_apply_all, self.btn_clear_override, self.btn_clear_all,
-                  self.btn_ocr_page, self.btn_ocr_all, self.btn_apply_numbers):
+                  self.btn_ocr_page, self.btn_ocr_all, self.btn_apply_numbers,
+                  self.btn_gemini_page, self.btn_gemini_all):
             try:
                 w.configure(state="normal" if enabled else "disabled")
             except Exception:
@@ -365,9 +453,11 @@ class OCRStudioApp(tk.Tk):
         if self.doc is None:
             return
         page = max(0, min(self.page_count - 1, page))
+        self._commit_result_edit()
         self.current_page = page
         self._selected_line = None
         self._drag_rect = None
+        self._reset_result_zoom()
         self._sync_page_list_selection()
         self._load_preview()
         self._update_crop_controls()
@@ -461,7 +551,7 @@ class OCRStudioApp(tk.Tk):
         return (min(1.0, max(0.0, nx)), min(1.0, max(0.0, ny)))
 
     def _on_crop_press(self, event):
-        if self.running or self.doc is None or self._crop_view is None:
+        if self._busy() or self.doc is None or self._crop_view is None:
             return
         p = self._canvas_to_norm(event.x, event.y)
         if p is None:
@@ -501,7 +591,7 @@ class OCRStudioApp(tk.Tk):
         self._draw_crop_canvas()
 
     def apply_numeric_rect(self):
-        if self.running or self.doc is None:
+        if self._busy() or self.doc is None:
             return
         try:
             vals = [float(v.get().strip().replace(",", ".")) for v in self.rect_vars]
@@ -525,7 +615,7 @@ class OCRStudioApp(tk.Tk):
         self.status_var.set("ใช้ค่าตัวเลขเป็นกรอบเฉพาะหน้า %d แล้ว" % (self.current_page + 1))
 
     def apply_rough_all(self):
-        if self.running or self.doc is None:
+        if self._busy() or self.doc is None:
             return
         if self.plan.source(self.current_page) == "full":
             messagebox.showinfo("ยังไม่มีกรอบ", "ลากกรอบบนภาพก่อน แล้วจึงกดปุ่มนี้เพื่อใช้กรอบกับทุกหน้า", parent=self)
@@ -550,7 +640,7 @@ class OCRStudioApp(tk.Tk):
                             % (self.current_page + 1, rect[0] * 100, rect[2] * 100, rect[1] * 100, rect[3] * 100))
 
     def clear_override(self):
-        if self.running or self.doc is None:
+        if self._busy() or self.doc is None:
             return
         if self.plan.clear_override(self.current_page):
             self._invalidate_page(self.current_page)
@@ -563,7 +653,7 @@ class OCRStudioApp(tk.Tk):
             messagebox.showinfo("ไม่มีกรอบเฉพาะหน้า", "หน้านี้ใช้กรอบหยาบหรือค่าเริ่มต้น (ทั้งหน้า) อยู่แล้ว", parent=self)
 
     def clear_all_plan(self):
-        if self.running or self.doc is None:
+        if self._busy() or self.doc is None:
             return
         if self.plan.rough is None and not self.plan.overrides:
             return
@@ -608,7 +698,7 @@ class OCRStudioApp(tk.Tk):
         try:
             return int(self.dpi_combo.get())
         except Exception:
-            return 150
+            return 200
 
     def ocr_current_page(self):
         if self.doc is None:
@@ -623,7 +713,7 @@ class OCRStudioApp(tk.Tk):
         self.start_ocr(list(range(self.page_count)))
 
     def start_ocr(self, pages):
-        if self.running or self.doc is None or not pages:
+        if self._busy() or self.doc is None or not pages:
             return
         if self.plan.rough is None and not self.plan.overrides:
             ok = messagebox.askyesno(
@@ -734,7 +824,7 @@ class OCRStudioApp(tk.Tk):
             except Exception:
                 pass
 
-    def _set_busy(self, busy: bool):
+    def _set_busy(self, busy: bool, ai: bool = False):
         for w in self._busy_widgets:
             try:
                 if isinstance(w, ttk.Combobox):
@@ -744,19 +834,360 @@ class OCRStudioApp(tk.Tk):
             except Exception:
                 pass
         try:
-            self.btn_cancel.configure(state="normal" if busy else "disabled")
+            if ai:
+                self.btn_gemini_cancel.configure(state="normal" if busy else "disabled")
+            else:
+                self.btn_cancel.configure(state="normal" if busy else "disabled")
         except Exception:
             pass
+
+    # ------------------------------------------------------------------ Gemini review
+    def _gemini_api_key(self) -> str:
+        return (self.config.get("api_key") or os.environ.get("GEMINI_API_KEY") or "").strip()
+
+    def gemini_current_page(self):
+        if self._busy():
+            return
+        if self.doc is None:
+            messagebox.showinfo("ยังไม่ได้เปิดไฟล์", "กรุณาเปิดไฟล์ PDF และ OCR ก่อน", parent=self)
+            return
+        if self.current_page not in self.results:
+            messagebox.showinfo("ยังไม่มีผล OCR", "หน้านี้ยังไม่ได้ OCR — กด OCR หน้านี้หรือทุกหน้าก่อน แล้วจึงให้ Gemini ตรวจ", parent=self)
+            return
+        self.start_gemini_review([self.current_page])
+
+    def gemini_all(self):
+        if self._busy() or self.doc is None:
+            return
+        if not self._results_or_warn():
+            return
+        self.start_gemini_review(sorted(self.results.keys()))
+
+    def start_gemini_review(self, pages):
+        if self._busy() or self.doc is None or not pages:
+            return
+        if not self._gemini_api_key():
+            messagebox.showinfo(
+                "ยังไม่ได้ตั้งค่า Gemini",
+                "กรุณาใส่ API Key ของ Gemini ในหน้าตั้งค่าก่อน\n(ปุ่ม 'ตั้งค่า Gemini / Prompt...')",
+                parent=self,
+            )
+            self.open_gemini_settings()
+            return
+        pages = [p for p in pages if p in self.results]
+        if not pages:
+            return
+        total_lines = sum(len(self.results[p].lines) for p in pages)
+        items = core.collect_gemini_items(self.results, pages)
+        skipped = total_lines - len(items)
+        if not items:
+            messagebox.showinfo(
+                "ตรวจครบแล้ว",
+                "ทุกรายการในหน้าที่เลือกถูกตรวจ/คลีนด้วย Gemini แล้ว (%d รายการ)\nไม่มีอะไรต้องส่งซ้ำให้เปลืองโควตา" % total_lines,
+                parent=self,
+            )
+            self.status_var.set("ไม่มีรายการใหม่ให้ Gemini ตรวจ (ข้ามรายการที่ตรวจแล้ว %d รายการ)" % skipped)
+            return
+        batches = core.plan_gemini_batches(items)
+        key = self._gemini_api_key()
+        model = (self.config.get("model") or core.GEMINI_DEFAULT_MODEL).strip()
+        prompt = self.config.get("prompt") or core.DEFAULT_GEMINI_PROMPT
+
+        self.ai_running = True
+        self.ai_cancel_event = threading.Event()
+        self.ai_queue = q = queue.Queue()
+        self.ai_total_batches = len(batches)
+        self.ai_done_batches = 0
+        self.ai_error = None
+        self.ai_stats = {"ok": 0, "fixed": 0, "suspect": 0, "discard": 0, "missing": 0}
+        self.ai_model_used = None
+        self.progress.configure(maximum=max(1, len(batches)), value=0)
+        self._set_busy(True, ai=True)
+        self.gemini_state_var.set("กำลังเตรียมตรวจด้วย Gemini...")
+        start_msg = "กำลังส่งข้อความ OCR %d รายการ (%d ชุด) ให้ Gemini..." % (len(items), len(batches))
+        if skipped:
+            start_msg += " ข้ามรายการที่ตรวจแล้ว %d รายการ" % skipped
+        self.status_var.set(start_msg)
+        cancel_event = self.ai_cancel_event
+        interval = float(core.GEMINI_REQUEST_INTERVAL_SEC)
+        retry_delays = tuple(core.GEMINI_RETRY_DELAYS)
+        max_retries = len(retry_delays)
+
+        def sleep_interruptible(seconds):
+            end = time.monotonic() + max(0.0, seconds)
+            while time.monotonic() < end:
+                if cancel_event.is_set():
+                    return False
+                time.sleep(min(0.2, max(0.0, end - time.monotonic())))
+            return not cancel_event.is_set()
+
+        def worker():
+            try:
+                pending = [(list(b), 0) for b in batches]
+                done_count = 0
+                last_request = None
+                while pending:
+                    if cancel_event.is_set():
+                        break
+                    batch, attempt = pending[0]
+                    total_now = done_count + len(pending)
+                    # Space requests out so "all pages" does not burst through per-minute limits.
+                    if last_request is not None and interval > 0:
+                        wait = interval - (time.monotonic() - last_request)
+                        if wait > 0:
+                            q.put(("progress", done_count, total_now,
+                                   "เว้นจังหวะก่อนส่งชุดถัดไป %.1f วิ (กันเกิน rate limit)..." % wait))
+                            if not sleep_interruptible(wait):
+                                break
+                    q.put(("progress", done_count, total_now,
+                           "กำลังตรวจด้วย Gemini ชุดที่ %d/%d (%d บรรทัด)..."
+                           % (done_count + 1, total_now, len(batch))))
+                    try:
+                        last_request = time.monotonic()
+                        raw_items = core.request_gemini_review(
+                            key, model, prompt, batch, timeout=90.0,
+                            on_model_used=lambda used: q.put(("model", used)),
+                        )
+                    except Exception as exc:
+                        err_text = str(exc)
+                        if core.is_gemini_batch_too_large_error(err_text) and len(batch) > 1:
+                            pending.pop(0)
+                            mid = len(batch) // 2
+                            pending.insert(0, (batch[mid:], 0))
+                            pending.insert(0, (batch[:mid], 0))
+                            q.put(("progress", done_count, done_count + len(pending),
+                                   "ข้อความยาวเกินขีดจำกัด — แบ่งชุดเล็กลงเป็น %d + %d บรรทัด แล้วลองใหม่..."
+                                   % (mid, len(batch) - mid)))
+                            continue
+                        if core.is_gemini_rate_limit_error(err_text) and attempt < max_retries:
+                            delay = retry_delays[min(attempt, len(retry_delays) - 1)]
+                            pending[0] = (batch, attempt + 1)
+                            q.put(("progress", done_count, total_now,
+                                   "โดนจำกัดอัตรา/โควตา — รอ %.0f วิ แล้วลองใหม่ (ครั้งที่ %d/%d)..."
+                                   % (delay, attempt + 1, max_retries)))
+                            if not sleep_interruptible(delay):
+                                break
+                            continue
+                        raise
+                    pending.pop(0)
+                    done_count += 1
+                    q.put(("review", batch, raw_items, done_count, done_count + len(pending)))
+            except Exception as exc:
+                q.put(("error", str(exc)))
+            finally:
+                q.put(("done", None))
+
+        self.ai_worker = threading.Thread(target=worker, name="gemini-worker", daemon=True)
+        self.ai_worker.start()
+        self.after(80, self._poll_ai_queue)
+
+    def _poll_ai_queue(self):
+        if self.ai_queue is None:
+            return
+        finished = False
+        while True:
+            try:
+                msg = self.ai_queue.get_nowait()
+            except queue.Empty:
+                break
+            kind = msg[0]
+            if kind == "review":
+                _, batch, raw_items, done, total = msg
+                stats = core.apply_gemini_items(self.results, batch, raw_items)
+                for k in self.ai_stats:
+                    self.ai_stats[k] += int(stats.get(k, 0))
+                touched = {p - 1 for p, _l, _t in batch}
+                self.ai_done_batches = done
+                self.ai_total_batches = total
+                self.progress.configure(maximum=max(1, total), value=done)
+                if self.current_page in touched:
+                    self.refresh_result_view()
+            elif kind == "progress":
+                _, done, total, text = msg
+                self.progress.configure(maximum=max(1, total), value=done)
+                self.status_var.set(text)
+                self.gemini_state_var.set(text)
+            elif kind == "model":
+                self.ai_model_used = msg[1]
+                self.gemini_state_var.set("ใช้โมเดล: %s" % msg[1])
+            elif kind == "error":
+                self.ai_error = msg[1]
+            elif kind == "done":
+                finished = True
+                break
+        if finished:
+            self._finish_ai_job()
+        else:
+            self.after(80, self._poll_ai_queue)
+
+    def _finish_ai_job(self):
+        self.ai_running = False
+        self.ai_queue = None
+        self._set_busy(False, ai=True)
+        if self.doc is not None:
+            self.refresh_result_view()
+        if self.ai_error:
+            self.status_var.set("ตรวจด้วย Gemini ผิดพลาด")
+            self.gemini_state_var.set("ผิดพลาด")
+            messagebox.showerror("Gemini ผิดพลาด", self.ai_error[-3000:], parent=self)
+            return
+        if self.ai_cancel_event.is_set():
+            self.status_var.set("ยกเลิกการตรวจด้วย Gemini แล้ว (ใช้ผลที่ตรวจเสร็จบางส่วน)")
+            self.gemini_state_var.set("ยกเลิกแล้ว")
+            return
+        s = self.ai_stats
+        summary = ("Gemini เสร็จ: ผ่าน %d · แก้แล้ว %d · น่าสงสัย %d · ตัดทิ้ง %d"
+                   % (s["ok"], s["fixed"], s["suspect"], s["discard"]))
+        if s.get("missing"):
+            summary += " · ไม่ได้ตอบกลับ %d" % s["missing"]
+        if self.ai_model_used:
+            summary += " · โมเดล: %s" % self.ai_model_used
+        self.status_var.set(summary)
+        self.gemini_state_var.set(summary)
+
+    def cancel_gemini(self):
+        if self.ai_running:
+            self.ai_cancel_event.set()
+            self.status_var.set("กำลังยกเลิกการตรวจด้วย Gemini... (จะหยุดหลังจบชุดปัจจุบัน)")
+            try:
+                self.btn_gemini_cancel.configure(state="disabled")
+            except Exception:
+                pass
+
+    def open_gemini_settings(self):
+        try:
+            if self._gemini_win is not None and self._gemini_win.winfo_exists():
+                self._gemini_win.lift()
+                self._gemini_win.focus_set()
+                return
+        except Exception:
+            pass
+        win = tk.Toplevel(self)
+        win.title("ตั้งค่า Gemini / Prompt")
+        win.transient(self)
+        win.geometry("780x600")
+        self._gemini_win = win
+        frm = ttk.Frame(win, padding=12)
+        frm.pack(fill="both", expand=True)
+        frm.columnconfigure(1, weight=1)
+
+        ttk.Label(frm, text="API Key:").grid(row=0, column=0, sticky="w", pady=(0, 4))
+        key_var = tk.StringVar(value=self.config.get("api_key", "") or os.environ.get("GEMINI_API_KEY", ""))
+        key_entry = ttk.Entry(frm, textvariable=key_var, show="•")
+        key_entry.grid(row=0, column=1, sticky="ew", padx=(8, 0), pady=(0, 4))
+        show_var = tk.BooleanVar(value=False)
+
+        def toggle_key():
+            key_entry.configure(show="" if show_var.get() else "•")
+
+        ttk.Checkbutton(frm, text="แสดงคีย์", variable=show_var, command=toggle_key).grid(
+            row=0, column=2, sticky="w", padx=(8, 0), pady=(0, 4))
+
+        ttk.Label(frm, text="โมเดล:").grid(row=1, column=0, sticky="w", pady=4)
+        model_var = tk.StringVar(value=self.config.get("model") or core.GEMINI_DEFAULT_MODEL)
+        ttk.Entry(frm, textvariable=model_var).grid(row=1, column=1, columnspan=2, sticky="ew", padx=(8, 0), pady=4)
+
+        ttk.Label(frm, text="Prompt / กฎที่ส่งให้ Gemini (แก้ไขได้):").grid(
+            row=2, column=0, columnspan=3, sticky="w", pady=(8, 2))
+        text_frame = ttk.Frame(frm)
+        text_frame.grid(row=3, column=0, columnspan=3, sticky="nsew")
+        frm.rowconfigure(3, weight=1)
+        prompt_text = tk.Text(text_frame, height=14, wrap="word", font=("Segoe UI", 10), undo=True)
+        psb = ttk.Scrollbar(text_frame, orient="vertical", command=prompt_text.yview)
+        prompt_text.configure(yscrollcommand=psb.set)
+        prompt_text.pack(side="left", fill="both", expand=True)
+        psb.pack(side="right", fill="y")
+        prompt_text.insert("1.0", self.config.get("prompt") or core.DEFAULT_GEMINI_PROMPT)
+
+        note = ("คีย์ถูกเก็บในเครื่องที่ %s (ไม่ฝังใน exe) · ข้อความ OCR จะถูกส่งไปยัง Google Gemini "
+                "พร้อม Prompt ด้านบน (ไม่ส่งรูปภาพ) · รูปแบบ JSON ถูกกำหนดต่อท้ายอัตโนมัติ · "
+                "ถ้าโมเดลหลักใช้ไม่ได้หรือโควต้าหมด จะลองโมเดลสำรองที่เน้นความเร็วอัตโนมัติ: %s"
+                % (core.config_path(), ", ".join(core.GEMINI_FALLBACK_MODELS)))
+        ttk.Label(frm, text=note, foreground="#64748b", wraplength=720, justify="left").grid(
+            row=4, column=0, columnspan=3, sticky="w", pady=(8, 4))
+        status_var = tk.StringVar(value="")
+        ttk.Label(frm, textvariable=status_var, foreground="#334155", wraplength=720, justify="left").grid(
+            row=5, column=0, columnspan=3, sticky="w", pady=(0, 6))
+        btns = ttk.Frame(frm)
+        btns.grid(row=6, column=0, columnspan=3, sticky="ew")
+
+        def get_prompt():
+            return prompt_text.get("1.0", "end-1c").strip()
+
+        def do_save():
+            cfg = core.load_config()
+            cfg["api_key"] = key_var.get().strip()
+            cfg["model"] = model_var.get().strip() or core.GEMINI_DEFAULT_MODEL
+            cfg["prompt"] = get_prompt() or core.DEFAULT_GEMINI_PROMPT
+            if not core.save_config(cfg):
+                status_var.set("บันทึกไฟล์ตั้งค่าไม่สำเร็จ: %s" % core.config_path())
+                return
+            self.config = cfg
+            self.status_var.set("บันทึกการตั้งค่า Gemini แล้ว")
+            win.destroy()
+
+        def do_reset():
+            prompt_text.delete("1.0", "end")
+            prompt_text.insert("1.0", core.DEFAULT_GEMINI_PROMPT)
+            status_var.set("คืนค่า Prompt เริ่มต้นแล้ว (กด 'บันทึก' เพื่อใช้งาน)")
+
+        def do_test():
+            key = key_var.get().strip()
+            model = model_var.get().strip() or core.GEMINI_DEFAULT_MODEL
+            if not key:
+                status_var.set("กรุณากรอก API Key ก่อนทดสอบ")
+                return
+            test_btn.configure(state="disabled")
+            status_var.set("กำลังทดสอบเชื่อมต่อ Gemini...")
+            res_q = queue.Queue()
+
+            def test_worker():
+                try:
+                    reply = core.test_gemini_connection(key, model, timeout=20.0)
+                    res_q.put(("ok", reply))
+                except Exception as exc:
+                    res_q.put(("err", str(exc)))
+
+            threading.Thread(target=test_worker, daemon=True).start()
+
+            def poll_test():
+                try:
+                    if not win.winfo_exists():
+                        return
+                except Exception:
+                    return
+                try:
+                    kind, payload = res_q.get_nowait()
+                except queue.Empty:
+                    win.after(100, poll_test)
+                    return
+                test_btn.configure(state="normal")
+                if kind == "ok":
+                    status_var.set("เชื่อมต่อสำเร็จ: %s" % ((payload or "OK")[:60]))
+                else:
+                    status_var.set("เชื่อมต่อไม่สำเร็จ: %s" % payload)
+
+            win.after(100, poll_test)
+
+        test_btn = ttk.Button(btns, text="ทดสอบเชื่อมต่อ", command=do_test)
+        test_btn.pack(side="left")
+        ttk.Button(btns, text="รีเซ็ต Prompt", command=do_reset).pack(side="left", padx=(6, 0))
+        ttk.Button(btns, text="ปิด", command=win.destroy).pack(side="right")
+        ttk.Button(btns, text="บันทึก", command=do_save).pack(side="right", padx=(0, 6))
 
     # ------------------------------------------------------------------ results view
     def refresh_result_view(self):
         if not hasattr(self, "res_canvas"):
             return
+        self._commit_result_edit()
         if self.doc is None:
             self.res_page_label.configure(text="หน้า - / -")
             self.result_state_var.set("")
             self._result_crop_pil = None
+            self._result_display_pil = None
+            self._result_filter_cache = {}
             self._result_sig = None
+            self._reset_result_zoom()
             self._clear_tree()
             self._draw_result_canvas()
             return
@@ -765,19 +1196,25 @@ class OCRStudioApp(tk.Tk):
         res = self.results.get(page)
         self._clear_tree()
         self._selected_line = None
+        self.result_detail_var.set("")
         if res is None:
             self._result_crop_pil = None
+            self._result_display_pil = None
+            self._result_filter_cache = {}
             self._result_sig = None
+            self._reset_result_zoom()
             self.result_state_var.set("หน้านี้ยังไม่ได้ OCR — ไปที่แท็บ 'กำหนดกรอบ Crop' กำหนดกรอบ แล้วกด OCR หน้าเดียว หรือเริ่ม OCR ทุกหน้า")
             self._draw_result_canvas()
             return
         lang_label = core.ENGINE_LABELS.get(res.lang, res.lang)
         self.result_state_var.set(
-            "%d บรรทัด · %s · DPI %d · ขยาย %gx · %.1f วิ · กรอบ X %.1f–%.1f%%, Y %.1f–%.1f%%"
+            "%d บรรทัด · %s · DPI %d · ขยาย %gx · %.1f วิ · กรอบ X %.1f–%.1f%%, Y %.1f–%.1f%%\n"
+            "ดับเบิลคลิกช่องข้อความเพื่อแก้ไข · ล้อเมาส์บนภาพเพื่อซูม · ลากบนภาพเพื่อเลื่อนตอนซูม · "
+            "เลือกตัวกรองภาพเพื่อให้ตัวอักษรชัดขึ้น · คลิกบรรทัดเพื่อซูมตามบรรทัด"
             % (len(res.lines), lang_label, res.dpi, res.scale, res.elapsed,
                res.rect[0] * 100, res.rect[2] * 100, res.rect[1] * 100, res.rect[3] * 100)
         )
-        sig = (page, res.rect, res.dpi, len(res.lines), tuple(l.text for l in res.lines[:2]))
+        sig = (page, res.rect, res.dpi, res.crop_size)
         if self._result_sig != sig:
             try:
                 full = core.render_page_rgb(self.doc, page, res.dpi)
@@ -785,22 +1222,86 @@ class OCRStudioApp(tk.Tk):
             except Exception as exc:
                 self._result_crop_pil = None
                 self.result_state_var.set("เรนเดอร์ภาพผลลัพธ์ไม่สำเร็จ: %s" % exc)
+            self._result_filter_cache = {}
             self._result_sig = sig
-        for i, ln in enumerate(res.lines, 1):
-            tags = ("low",) if ln.score < 0.7 else ()
-            self.result_tree.insert("", "end", iid=str(i), values=(i, ln.text, "%.2f" % ln.score), tags=tags)
+        self._apply_result_filter()
+        self._populate_result_tree(res)
         self._draw_result_canvas()
 
     def _clear_tree(self):
+        self._cancel_result_edit()
         try:
             self.result_tree.delete(*self.result_tree.get_children())
         except Exception:
             pass
 
+    @staticmethod
+    def _line_status_label(ln) -> str:
+        return core.REVIEW_STATUS_LABELS.get(getattr(ln, "status", ""), "")
+
+    @staticmethod
+    def _line_tags(ln):
+        status = getattr(ln, "status", "")
+        if status == "discard":
+            return ("discard",)
+        if status == "suspect":
+            return ("suspect",)
+        if ln.edited or status == "fixed":
+            return ("edited",)
+        if ln.score < 0.7:
+            return ("low",)
+        return ()
+
+    def _line_hidden(self, ln) -> bool:
+        if not getattr(self, "hide_non_barcode_var", None):
+            return False
+        return bool(self.hide_non_barcode_var.get() and getattr(ln, "status", "") == "discard")
+
+    def _populate_result_tree(self, res):
+        self._clear_tree()
+        for i, ln in enumerate(res.lines, 1):
+            if self._line_hidden(ln):
+                continue
+            self.result_tree.insert(
+                "", "end", iid=str(i),
+                values=(i, ln.text, self._line_status_label(ln), "%.2f" % ln.score),
+                tags=self._line_tags(ln),
+            )
+
+    def _on_hide_non_barcode_toggle(self):
+        self._commit_result_edit()
+        self._selected_line = None
+        self.result_detail_var.set("")
+        res = self.results.get(self.current_page) if self.doc is not None else None
+        if res is not None:
+            self._populate_result_tree(res)
+        self._draw_result_canvas()
+
+    def _update_result_detail(self):
+        if not hasattr(self, "result_detail_var"):
+            return
+        res = self.results.get(self.current_page) if self.doc is not None else None
+        if res is None or not self._selected_line or not (1 <= self._selected_line <= len(res.lines)):
+            self.result_detail_var.set("")
+            return
+        ln = res.lines[self._selected_line - 1]
+        parts = ["#%d" % self._selected_line]
+        if ln.status:
+            parts.append(core.REVIEW_STATUS_LABELS.get(ln.status, ln.status))
+        if ln.original_text is not None and ln.original_text != ln.text:
+            parts.append("OCR เดิม: %s" % ln.original_text)
+        if ln.issues:
+            parts.append("หมายเหตุ: %s" % ln.issues)
+        cands = [c for c in ln.candidates if c != ln.text]
+        if cands:
+            parts.append("ตัวเลือก: " + ", ".join(cands[:4]))
+        self.result_detail_var.set(" · ".join(parts))
+
     def _draw_result_canvas(self):
         c = self.res_canvas
         c.delete("all")
         cw, ch = max(1, c.winfo_width()), max(1, c.winfo_height())
+        self._update_zoom_label()
         if self._result_crop_pil is None:
             self._result_view = None
             text = "ผลการอ่านจะแสดงที่นี่หลังจาก OCR เสร็จ\nคลิกข้อความทางขวาเพื่อไฮไลต์ตำแหน่งในภาพต้นฉบับ"
@@ -809,22 +1310,45 @@ class OCRStudioApp(tk.Tk):
             c.create_text(cw // 2, ch // 2, text=text, fill="#94a3b8", font=("Segoe UI", 12), justify="center")
             return
         if cw < 20 or ch < 20:
+            self._result_view = None
             return
-        img = self._result_crop_pil
-        scale = min((cw - 24) / img.width, (ch - 24) / img.height)
-        dw, dh = max(1, int(img.width * scale)), max(1, int(img.height * scale))
-        ox, oy = (cw - dw) // 2, (ch - dh) // 2
-        self._result_tk = ImageTk.PhotoImage(img.resize((dw, dh), Image.LANCZOS))
-        c.create_image(ox, oy, anchor="nw", image=self._result_tk)
+        img = self._result_display_pil if self._result_display_pil is not None else self._result_crop_pil
+        iw, ih = img.size
+        _fit, scale, ox, oy = self._result_geometry(cw, ch, iw, ih)
+        # Render only the visible part of the image so high zoom levels stay fast
+        # and do not allocate a huge PhotoImage.
+        vx0, vy0 = max(0.0, ox), max(0.0, oy)
+        vx1, vy1 = min(float(cw), ox + iw * scale), min(float(ch), oy + ih * scale)
+        if vx1 > vx0 and vy1 > vy0:
+            sx0 = max(0, int(math.floor((vx0 - ox) / scale)))
+            sy0 = max(0, int(math.floor((vy0 - oy) / scale)))
+            sx1 = min(iw, int(math.ceil((vx1 - ox) / scale)))
+            sy1 = min(ih, int(math.ceil((vy1 - oy) / scale)))
+            if sx1 > sx0 and sy1 > sy0:
+                dx = int(round(ox + sx0 * scale))
+                dy = int(round(oy + sy0 * scale))
+                dest_w = max(1, int(round(ox + sx1 * scale)) - dx)
+                dest_h = max(1, int(round(oy + sy1 * scale)) - dy)
+                piece = img.crop((sx0, sy0, sx1, sy1)).resize((dest_w, dest_h), Image.LANCZOS)
+                self._result_tk = ImageTk.PhotoImage(piece)
+                c.create_image(dx, dy, anchor="nw", image=self._result_tk)
         self._result_view = (ox, oy, scale)
         res = self.results.get(self.current_page)
         if res is None:
             return
         for i, ln in enumerate(res.lines, 1):
+            if self._line_hidden(ln):
+                continue
             x0, y0 = ox + ln.x0 * scale, oy + ln.y0 * scale
             x1, y1 = ox + ln.x1 * scale, oy + ln.y1 * scale
+            if x1 < 0 or y1 < 0 or x0 > cw or y0 > ch:
+                continue
             if i == self._selected_line:
                 color, width = "#22c55e", 3
+            elif getattr(ln, "status", "") == "suspect":
+                color, width = "#ef4444", 2
+            elif getattr(ln, "status", "") == "discard":
+                color, width = "#94a3b8", 1
             elif ln.score < 0.7:
                 color, width = "#fb923c", 2
             else:
@@ -835,19 +1359,67 @@ class OCRStudioApp(tk.Tk):
     def _on_result_row_select(self, _event=None):
         sel = self.result_tree.selection()
         self._selected_line = int(sel[0]) if sel else None
+        self._update_result_detail()
+        self._draw_result_canvas()
+        self._auto_zoom_to_selected()
+
+    def _auto_zoom_to_selected(self):
+        if not getattr(self, "auto_zoom_var", None) or not self.auto_zoom_var.get():
+            return
+        if self._selected_line:
+            self._zoom_to_line(self._selected_line)
+
+    def _on_result_press(self, event):
+        self._commit_result_edit()
+        self._result_drag = (event.x, event.y, self._result_view, False)
+
+    def _on_result_drag(self, event):
+        drag = self._result_drag
+        if drag is None or self._result_crop_pil is None or self._result_zoom <= 1.0001:
+            return
+        x0, y0, view, moved = drag
+        if view is None:
+            return
+        dx, dy = event.x - x0, event.y - y0
+        if not moved and abs(dx) < 4 and abs(dy) < 4:
+            return
+        self._result_drag = (x0, y0, view, True)
+        old_ox, old_oy, old_scale = view
+        iw, ih = self._result_crop_pil.size
+        cw, ch = max(1, self.res_canvas.winfo_width()), max(1, self.res_canvas.winfo_height())
+        dw, dh = iw * old_scale, ih * old_scale
+        new_ox, new_oy = old_ox + dx, old_oy + dy
+        if dw >= cw:
+            new_ox = min(0.0, max(cw - dw, new_ox))
+        else:
+            new_ox = (cw - dw) / 2.0
+        if dh >= ch:
+            new_oy = min(0.0, max(ch - dh, new_oy))
+        else:
+            new_oy = (ch - dh) / 2.0
+        self._result_center = ((cw / 2.0 - new_ox) / dw, (ch / 2.0 - new_oy) / dh)
         self._draw_result_canvas()
 
-    def _on_result_canvas_click(self, event):
+    def _on_result_release(self, event):
+        drag = self._result_drag
+        self._result_drag = None
+        if drag is None or drag[3]:
+            return
+        self._select_result_at(event.x, event.y)
+
+    def _select_result_at(self, x: int, y: int):
         if self._result_view is None or self.doc is None:
             return
         res = self.results.get(self.current_page)
         if res is None:
             return
         ox, oy, scale = self._result_view
-        x, y = (event.x - ox) / scale, (event.y - oy) / scale
+        ix, iy = (x - ox) / scale, (y - oy) / scale
         hit = None
         for i, ln in enumerate(res.lines, 1):
-            if ln.x0 - 4 <= x <= ln.x1 + 4 and ln.y0 - 4 <= y <= ln.y1 + 4:
+            if self._line_hidden(ln):
+                continue
+            if ln.x0 - 4 <= ix <= ln.x1 + 4 and ln.y0 - 4 <= iy <= ln.y1 + 4:
                 hit = i
                 break
         if hit is None:
@@ -858,7 +1430,285 @@ class OCRStudioApp(tk.Tk):
             self.result_tree.focus(iid)
             self.result_tree.see(iid)
             self._selected_line = hit
+            self._update_result_detail()
             self._draw_result_canvas()
+            self._auto_zoom_to_selected()
+
+    # ------------------------------------------------------------------ result image filter
+    def _apply_result_filter(self):
+        img = self._result_crop_pil
+        if img is None:
+            self._result_display_pil = None
+            return
+        key = self._result_filter_key
+        if key in ("", None, "original"):
+            self._result_display_pil = img
+            return
+        out = self._result_filter_cache.get(key)
+        if out is None:
+            try:
+                out = core.apply_image_filter(img, key)
+            except Exception as exc:
+                out = img
+                self.status_var.set("ใช้ตัวกรองภาพไม่สำเร็จ: %s" % exc)
+            self._result_filter_cache[key] = out
+        self._result_display_pil = out
+
+    def _on_result_filter_change(self, _event=None):
+        idx = self.filter_combo.current()
+        keys = core.FILTER_KEYS
+        key = keys[idx] if 0 <= idx < len(keys) else "original"
+        if key == self._result_filter_key:
+            return
+        self._result_filter_key = key
+        self._apply_result_filter()
+        self._draw_result_canvas()
+        if self._result_crop_pil is not None:
+            self.status_var.set("เปลี่ยนตัวกรองภาพเป็น: %s" % self.filter_combo.get())
+
+    # ------------------------------------------------------------------ result zoom
+    def _reset_result_zoom(self):
+        self._result_zoom = 1.0
+        self._result_center = None
+        self._result_drag = None
+        self._update_zoom_label()
+
+    def reset_result_zoom(self):
+        self._reset_result_zoom()
+        self._draw_result_canvas()
+
+    def _zoom_to_line(self, lineno: int):
+        """Zoom/center the original image on one recognized line (1-based)."""
+        res = self.results.get(self.current_page)
+        img = self._result_display_pil if self._result_display_pil is not None else self._result_crop_pil
+        if res is None or img is None or not (1 <= lineno <= len(res.lines)):
+            return
+        ln = res.lines[lineno - 1]
+        iw, ih = img.size
+        if iw <= 0 or ih <= 0:
+            return
+        cw, ch = max(1, self.res_canvas.winfo_width()), max(1, self.res_canvas.winfo_height())
+        if cw < 20 or ch < 20:
+            return
+        fit = max(0.01, min((cw - 24) / iw, (ch - 24) / ih))
+        pad_x = max(12.0, ln.height * 0.6)
+        pad_y = max(8.0, ln.height * 0.6)
+        line_w = max(1.0, (ln.x1 - ln.x0) + 2.0 * pad_x)
+        line_h = max(1.0, (ln.y1 - ln.y0) + 2.0 * pad_y)
+        target_scale = min((cw * 0.90) / line_w, (ch * 0.60) / line_h, self.AUTO_ZOOM_MAX_SCALE)
+        new_zoom = max(1.0, min(self.RESULT_MAX_ZOOM, target_scale / fit))
+        self._result_zoom = new_zoom
+        if new_zoom <= 1.0001:
+            self._result_center = None
+        else:
+            cx = ((ln.x0 + ln.x1) / 2.0) / iw
+            cy = ((ln.y0 + ln.y1) / 2.0) / ih
+            self._result_center = (min(1.0, max(0.0, cx)), min(1.0, max(0.0, cy)))
+        self._draw_result_canvas()
+
+    def _update_zoom_label(self):
+        if hasattr(self, "zoom_label"):
+            self.zoom_label.configure(text="ซูม %d%%" % int(round(self._result_zoom * 100)))
+
+    def _result_geometry(self, cw: int, ch: int, iw: int, ih: int):
+        """Return (fit_scale, scale, ox, oy); zoom 1.0 centers the image with a small margin."""
+        fit = max(0.01, min((cw - 24) / iw, (ch - 24) / ih))
+        zoom = max(1.0, self._result_zoom)
+        scale = fit * zoom
+        dw, dh = iw * scale, ih * scale
+        if zoom <= 1.0001:
+            ox, oy = (cw - dw) / 2.0, (ch - dh) / 2.0
+            self._result_center = None
+        else:
+            cx, cy = self._result_center or (0.5, 0.5)
+            ox = cw / 2.0 - cx * dw
+            oy = ch / 2.0 - cy * dh
+            if dw >= cw:
+                ox = min(0.0, max(cw - dw, ox))
+            else:
+                ox = (cw - dw) / 2.0
+            if dh >= ch:
+                oy = min(0.0, max(ch - dh, oy))
+            else:
+                oy = (ch - dh) / 2.0
+            self._result_center = ((cw / 2.0 - ox) / dw, (ch / 2.0 - oy) / dh)
+        return fit, scale, ox, oy
+
+    def _on_result_mousewheel(self, event):
+        # Only zoom when the results tab is visible and the pointer is over the image.
+        try:
+            if self.notebook.index("current") != 1:
+                return None
+            if self._result_crop_pil is None:
+                return "break"
+            under = self.winfo_containing(event.x_root, event.y_root)
+        except Exception:
+            under = None
+        if under is not None and under is not self.res_canvas:
+            return None
+        num = getattr(event, "num", None)
+        if num == 4:
+            steps = 1.0
+        elif num == 5:
+            steps = -1.0
+        else:
+            delta = getattr(event, "delta", 0)
+            if not delta:
+                return "break"
+            steps = delta / 120.0
+        steps = max(-5.0, min(5.0, steps))
+        self._zoom_result_at(event.x, event.y, self.RESULT_ZOOM_STEP ** steps)
+        return "break"
+
+    def _zoom_result_at(self, x: float, y: float, factor: float):
+        img = self._result_crop_pil
+        if img is None:
+            return
+        iw, ih = img.size
+        cw, ch = max(1, self.res_canvas.winfo_width()), max(1, self.res_canvas.winfo_height())
+        if cw < 20 or ch < 20:
+            return
+        fit, scale, ox, oy = self._result_geometry(cw, ch, iw, ih)
+        new_zoom = max(1.0, min(self.RESULT_MAX_ZOOM, self._result_zoom * factor))
+        if abs(new_zoom - self._result_zoom) < 1e-4:
+            return
+        # Keep the image point under the cursor fixed while zooming.
+        u = min(1.0, max(0.0, (x - ox) / (iw * scale)))
+        v = min(1.0, max(0.0, (y - oy) / (ih * scale)))
+        self._result_zoom = new_zoom
+        if new_zoom <= 1.0:
+            self._result_center = None
+        else:
+            new_scale = fit * new_zoom
+            self._result_center = (
+                (cw / 2.0 - (x - u * iw * new_scale)) / (iw * new_scale),
+                (ch / 2.0 - (y - v * ih * new_scale)) / (ih * new_scale),
+            )
+        self._draw_result_canvas()
+
+    # ------------------------------------------------------------------ inline edit
+    def _on_result_tree_double_click(self, event):
+        if self._busy():
+            return
+        if self.result_tree.identify_region(event.x, event.y) != "cell":
+            return
+        iid = self.result_tree.identify_row(event.y)
+        col = self.result_tree.identify_column(event.x)
+        if iid and col == "#2":
+            self._start_result_edit(iid)
+
+    def _start_result_edit(self, iid: str):
+        if self._busy():
+            return
+        self._commit_result_edit()
+        res = self.results.get(self.current_page)
+        if res is None:
+            return
+        try:
+            idx = int(iid) - 1
+        except ValueError:
+            return
+        if not (0 <= idx < len(res.lines)):
+            return
+        bbox = self.result_tree.bbox(iid, "#2")
+        if not bbox:
+            return
+        x, y, w, h = bbox
+        self._edit_iid = iid
+        self._edit_index = idx
+        self._edit_var = tk.StringVar(value=res.lines[idx].text)
+        entry = ttk.Entry(self.result_tree, textvariable=self._edit_var, font=("Segoe UI", 10))
+        entry.place(x=x, y=y, width=max(w, 80), height=max(h, 22))
+        entry.selection_range(0, "end")
+        entry.icursor("end")
+        entry.focus_set()
+        entry.bind("<Return>", self._on_edit_commit_event)
+        entry.bind("<KP_Enter>", self._on_edit_commit_event)
+        entry.bind("<Escape>", self._on_edit_cancel_event)
+        entry.bind("<FocusOut>", self._on_edit_focus_out)
+        self._edit_entry = entry
+
+    def _on_edit_commit_event(self, _event=None):
+        self._commit_result_edit()
+        return "break"
+
+    def _on_edit_cancel_event(self, _event=None):
+        self._cancel_result_edit()
+        return "break"
+
+    def _on_edit_focus_out(self, _event=None):
+        self._commit_result_edit()
+
+    def _commit_result_edit(self):
+        entry, var, iid, idx = self._edit_entry, self._edit_var, self._edit_iid, self._edit_index
+        if entry is None:
+            return
+        text = var.get().replace("\r", " ").replace("\n", " ").strip() if var is not None else ""
+        self._edit_entry = None
+        self._edit_var = None
+        self._edit_iid = None
+        self._edit_index = None
+        try:
+            entry.destroy()
+        except Exception:
+            pass
+        res = self.results.get(self.current_page)
+        if res is not None and idx is not None and 0 <= idx < len(res.lines):
+            ln = res.lines[idx]
+            if text and text != ln.text:
+                ln.text = text
+                ln.edited = True
+                changed = True
+                # Re-validate manually edited text if this row was already reviewed.
+                if ln.status:
+                    verdict = core.validate_tracking(text)
+                    base = ln.original_text if ln.original_text is not None else ""
+                    if verdict["ok"]:
+                        ln.text = verdict["normalized"]
+                        ln.status = "ok" if ln.text == base else "fixed"
+                        ln.issues = ""
+                        ln.candidates = []
+                    elif ln.status == "discard":
+                        ln.issues = ln.issues or "ไม่ใช่เลขพัสดุ"
+                    else:
+                        ln.status = "suspect"
+                        ln.issues = ("check digit S10 ไม่ผ่าน" if verdict["format_ok"]
+                                     else "รูปแบบไม่ใช่ 2 ตัวอักษร + 9 หลัก + TH")
+                        ln.candidates = []
+            else:
+                changed = False
+            if self.result_tree.exists(iid):
+                self.result_tree.item(
+                    iid,
+                    values=(idx + 1, ln.text, self._line_status_label(ln), "%.2f" % ln.score),
+                    tags=self._line_tags(ln),
+                )
+                self.result_tree.selection_set(iid)
+                self.result_tree.focus(iid)
+                self._selected_line = idx + 1
+            if changed:
+                self.status_var.set("แก้ไขบรรทัด %d แล้ว (หน้า %d)" % (idx + 1, self.current_page + 1))
+                self._update_result_detail()
+        try:
+            self.result_tree.focus_set()
+        except Exception:
+            pass
+
+    def _cancel_result_edit(self):
+        entry = self._edit_entry
+        self._edit_entry = None
+        self._edit_var = None
+        self._edit_iid = None
+        self._edit_index = None
+        if entry is not None:
+            try:
+                entry.destroy()
+            except Exception:
+                pass
+            try:
+                self.result_tree.focus_set()
+            except Exception:
+                pass
 
     # ------------------------------------------------------------------ export
     def _results_or_warn(self):
@@ -884,7 +1734,8 @@ class OCRStudioApp(tk.Tk):
         self.clipboard_clear()
         self.clipboard_append(text)
         self.update_idletasks()
-        n = sum(len(r.lines) for r in self.results.values())
+        n = sum(1 for r in self.results.values() for ln in r.lines
+                if getattr(ln, "status", "") != "discard")
         self.status_var.set("คัดลอกข้อความทั้งหมดแล้ว (%d บรรทัด, %d หน้า)" % (n, len(self.results)))
 
     def _default_base(self):
@@ -935,6 +1786,11 @@ class OCRStudioApp(tk.Tk):
             if not ok:
                 return
             self.cancel_event.set()
+        if self.ai_running:
+            ok = messagebox.askyesno("กำลังตรวจด้วย Gemini อยู่", "กำลังตรวจข้อความด้วย Gemini อยู่ ต้องการปิดโปรแกรมทันทีหรือไม่?\n(ผลที่ตรวจเสร็จแล้วบางส่วนจะหายไป)", parent=self)
+            if not ok:
+                return
+            self.ai_cancel_event.set()
         if self.pdf_path:
             core.save_sidecar(self.pdf_path, self.plan)
         if self.doc is not None:

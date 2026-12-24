@@ -1,8 +1,10 @@
 """Headless tests for the non-GUI core of ThaiPost OCR Studio."""
+import json
 import os
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 from PIL import Image, ImageDraw, ImageFont
 
@@ -67,6 +69,276 @@ class CropPlanTests(unittest.TestCase):
         self.assertEqual(core.choose_scale(10, 10, "1"), 1.0)
 
 
+class ImageFilterTests(unittest.TestCase):
+    def test_filters_keep_size_and_clarify(self):
+        img = Image.new("RGB", (160, 60), "white")
+        draw = ImageDraw.Draw(img)
+        draw.rectangle((20, 15, 140, 45), fill=(90, 90, 90))
+        draw.rectangle((30, 22, 130, 38), fill=(20, 20, 20))
+        for key in core.FILTER_KEYS:
+            out = core.apply_image_filter(img, key)
+            self.assertEqual(out.size, img.size, key)
+            self.assertEqual(out.mode, "RGB", key)
+        # Threshold produces pure black/white pixels
+        bin_img = core.apply_image_filter(img, "threshold").convert("L")
+        hist = bin_img.histogram()
+        used = {i for i, c in enumerate(hist) if c}
+        self.assertEqual(used, {0, 255})
+        # Invert turns dark text on a light background into light text on dark
+        inv = core.apply_image_filter(img, "invert").convert("L")
+        self.assertLess(inv.getpixel((5, 5)), inv.getpixel((80, 30)))
+        # Sharpening/contrast change pixel values
+        self.assertNotEqual(core.apply_image_filter(img, "sharp").tobytes(), img.tobytes())
+        self.assertNotEqual(core.apply_image_filter(img, "contrast").tobytes(), img.tobytes())
+        # Original and unknown keys return the input unchanged
+        self.assertIs(core.apply_image_filter(img, "original"), img)
+        self.assertIs(core.apply_image_filter(img, "unknown"), img)
+
+
+class TrackingAndGeminiTests(unittest.TestCase):
+    def _line(self, text, score=0.9):
+        return core.TextLine(text=text, score=score,
+                             box=[[0, 0], [100, 0], [100, 20], [0, 20]],
+                             x0=0, y0=0, x1=100, y1=20, cx=50, cy=10)
+
+    def _results(self, lines):
+        return {0: core.PageResult(page=0, rect=(0, 0, 1, 1), dpi=150, scale=1.0, lang="latin",
+                                   crop_size=(100, 100), lines=lines)}
+
+    def test_check_digit_and_tracking_validation(self):
+        self.assertEqual(core.check_digit("12855141"), 7)
+        self.assertTrue(core.validate_tracking("BP128551417TH")["ok"])
+        v = core.validate_tracking("bp 1285-51417 th")
+        self.assertTrue(v["ok"] and v["normalized"] == "BP128551417TH")
+        bad = core.validate_tracking("BP128551418TH")
+        self.assertFalse(bad["ok"])
+        self.assertTrue(bad["format_ok"] and not bad["s10_ok"])
+        wrong_fmt = core.validate_tracking("BP12855141TH")
+        self.assertFalse(wrong_fmt["format_ok"])
+        # Generic 2-letter + 9-digit + TH format (not only BP)
+        digits8 = "12345678"
+        generic = "AA" + digits8 + str(core.check_digit(digits8)) + "TH"
+        self.assertTrue(core.validate_tracking(generic)["ok"])
+
+    def test_config_roundtrip_and_defaults(self):
+        with tempfile.TemporaryDirectory() as td:
+            path = os.path.join(td, "sub", "config.json")
+            cfg = core.load_config(path)
+            self.assertEqual(cfg["model"], core.GEMINI_DEFAULT_MODEL)
+            self.assertEqual(core.GEMINI_DEFAULT_MODEL, "gemini-3.5-flash-lite")
+            self.assertIn("gemini-3.1-flash-lite", core.GEMINI_FALLBACK_MODELS)
+            self.assertIn("S10", cfg["prompt"])
+            self.assertIn("AA123456789TH", cfg["prompt"])
+            saved = core.save_config({"api_key": "k123", "model": "my-model", "prompt": "MY RULES"}, path)
+            self.assertTrue(saved)
+            loaded = core.load_config(path)
+            self.assertEqual(loaded, {"api_key": "k123", "model": "my-model", "prompt": "MY RULES"})
+            # Empty model/prompt fall back to defaults on save
+            core.save_config({"api_key": "k", "model": "  ", "prompt": ""}, path)
+            loaded = core.load_config(path)
+            self.assertEqual(loaded["model"], core.GEMINI_DEFAULT_MODEL)
+            self.assertEqual(loaded["prompt"], core.DEFAULT_GEMINI_PROMPT)
+
+    def test_prompt_and_parse_helpers(self):
+        prompt = core.build_gemini_request_prompt("MY RULES", [(1, 2, "8P128551417T")])
+        self.assertIn("MY RULES", prompt)
+        self.assertIn('"page": 1', prompt)
+        self.assertIn('"line": 2', prompt)
+        self.assertIn("8P128551417T", prompt)
+        self.assertIn("candidates", prompt)
+        # Fenced / embedded JSON parsing
+        payload = {"items": [{"page": 1, "line": 1, "cleaned_text": "X", "status": "ok",
+                              "issues": "", "candidates": []}]}
+        self.assertEqual(len(core.parse_gemini_items("```json\n%s\n```" % json.dumps(payload))), 1)
+        self.assertEqual(core.parse_gemini_items("Here: %s done" % json.dumps(payload))[0]["cleaned_text"], "X")
+        self.assertEqual(len(core.parse_gemini_items(json.dumps(payload["items"]))), 1)
+        with self.assertRaises(core.GeminiError):
+            core.parse_gemini_items("not json at all")
+
+    def test_request_uses_text_only_and_retries_schema_error(self):
+        ok_body = {"candidates": [{"content": {"parts": [{"text": json.dumps({"items": [
+            {"page": 1, "line": 1, "cleaned_text": "BP128551417TH", "status": "fixed",
+             "issues": "", "candidates": []}]})}]}}]}
+        calls = []
+
+        def fake_post(api_key, model, payload, timeout=90.0):
+            calls.append({"api_key": api_key, "model": model,
+                          "payload": json.loads(json.dumps(payload)), "timeout": timeout})
+            if len(calls) == 1:
+                raise core.GeminiError('Gemini API ผิดพลาด (HTTP 400): Unknown name "responseSchema"')
+            return ok_body
+
+        with mock.patch.object(core, "_gemini_post", side_effect=fake_post):
+            items = core.request_gemini_review("key", "gemini-test", "RULES", [(1, 1, "8P...T")])
+        self.assertEqual(items[0]["cleaned_text"], "BP128551417TH")
+        self.assertEqual(len(calls), 2)
+        first_payload = calls[0]["payload"]
+        self.assertEqual(first_payload["generationConfig"]["responseMimeType"], "application/json")
+        self.assertIn("responseSchema", first_payload["generationConfig"])
+        # No image data is sent, only text
+        self.assertNotIn("inline_data", json.dumps(first_payload))
+        self.assertNotIn("inlineData", json.dumps(first_payload))
+        self.assertEqual(calls[1]["payload"]["generationConfig"], {"temperature": 0.1})
+        self.assertEqual(calls[0]["api_key"], "key")
+
+        # Non-retryable errors (bad API key) are raised without trying fallback models
+        calls.clear()
+
+        def fail_post(api_key, model, payload, timeout=90.0):
+            calls.append((model, payload))
+            raise core.GeminiError("Gemini API ผิดพลาด (HTTP 401): API key not valid")
+
+        with mock.patch.object(core, "_gemini_post", side_effect=fail_post):
+            with self.assertRaises(core.GeminiError) as ctx:
+                core.request_gemini_review("key", "gemini-test", "RULES", [(1, 1, "x")])
+        self.assertEqual(len(calls), 1)
+        self.assertIn("HTTP 401", str(ctx.exception))
+
+    def test_request_falls_back_to_fast_model_on_quota_or_unavailable(self):
+        ok_body = {"candidates": [{"content": {"parts": [{"text": json.dumps({"items": [
+            {"page": 1, "line": 1, "cleaned_text": "BP128551417TH", "status": "fixed",
+             "issues": "", "candidates": []}]})}]}}]}
+        calls = []
+        used = []
+
+        def fake_post(api_key, model, payload, timeout=90.0):
+            calls.append(model)
+            if model == "my-primary":
+                raise core.GeminiError("Gemini API ผิดพลาด (HTTP 429): quota exceeded")
+            if model == core.GEMINI_DEFAULT_MODEL:
+                raise core.GeminiError("Gemini API ผิดพลาด (HTTP 404): model not found")
+            return ok_body
+
+        with mock.patch.object(core, "_gemini_post", side_effect=fake_post):
+            items = core.request_gemini_review(
+                "key", "my-primary", "RULES", [(1, 1, "8P...T")], on_model_used=used.append)
+        self.assertEqual(items[0]["cleaned_text"], "BP128551417TH")
+        self.assertEqual(calls, ["my-primary", core.GEMINI_DEFAULT_MODEL, "gemini-3.1-flash-lite"])
+        self.assertEqual(used, ["gemini-3.1-flash-lite"])
+
+        # All models exhausted -> combined error message lists the attempts
+        calls.clear()
+
+        def always_quota(api_key, model, payload, timeout=90.0):
+            calls.append(model)
+            raise core.GeminiError("Gemini API ผิดพลาด (HTTP 429): quota exceeded")
+
+        with mock.patch.object(core, "_gemini_post", side_effect=always_quota):
+            with self.assertRaises(core.GeminiError) as ctx:
+                core.request_gemini_review("key", "my-primary", "RULES", [(1, 1, "x")])
+        self.assertEqual(calls, ["my-primary", core.GEMINI_DEFAULT_MODEL,
+                                 "gemini-3.1-flash-lite", "gemini-2.5-flash-lite"])
+        self.assertIn("ลองโมเดลทั้งหมดแล้วไม่สำเร็จ", str(ctx.exception))
+
+    def test_batch_planning_and_skip_reviewed(self):
+        items = [(1, i, "BP1285514%02dTH" % i) for i in range(1, 6)]
+        batches = core.plan_gemini_batches(items, max_items=2, max_chars=1000)
+        self.assertEqual([len(b) for b in batches], [2, 2, 1])
+        self.assertEqual([it for b in batches for it in b], items)
+        # Character budget splits even when the row count is small
+        long_items = [(1, 1, "a" * 50), (1, 2, "b" * 50), (1, 3, "c" * 10)]
+        batches = core.plan_gemini_batches(long_items, max_items=10, max_chars=80)
+        self.assertEqual([len(b) for b in batches], [1, 2])
+        self.assertEqual(core.plan_gemini_batches([]), [])
+        # A single very long row still yields one batch (never dropped)
+        self.assertEqual(len(core.plan_gemini_batches([(1, 1, "x" * 9999)])), 1)
+
+        lines = [self._line("new"), self._line("done-ok"), self._line("done-fixed"),
+                 self._line("done-discard"), self._line("done-suspect"), self._line("new2")]
+        lines[1].status = "ok"
+        lines[2].status = "fixed"
+        lines[3].status = "discard"
+        lines[4].status = "suspect"
+        results = self._results(lines)
+        collected = core.collect_gemini_items(results, [0])
+        self.assertEqual(collected, [(1, 1, "new"), (1, 6, "new2")])
+        self.assertEqual(core.collect_gemini_items(results, [99]), [])
+
+        self.assertTrue(core.is_gemini_rate_limit_error("Gemini API ผิดพลาด (HTTP 429): quota exceeded"))
+        self.assertTrue(core.is_gemini_rate_limit_error("RESOURCE_EXHAUSTED: rate limit"))
+        self.assertTrue(core.is_gemini_batch_too_large_error(
+            "Gemini API ผิดพลาด (HTTP 400): The input token count exceeds the maximum number of tokens allowed"))
+        self.assertFalse(core.is_gemini_rate_limit_error(
+            "The input token count exceeds the maximum number of tokens allowed"))
+        self.assertFalse(core.is_gemini_rate_limit_error("Gemini API ผิดพลาด (HTTP 401): API key not valid"))
+        self.assertFalse(core.is_gemini_batch_too_large_error("Gemini API ผิดพลาด (HTTP 429): quota"))
+
+    def test_apply_gemini_items_revalidates_and_marks(self):
+        digits8 = "12345678"
+        valid_generic = "AA" + digits8 + str(core.check_digit(digits8)) + "TH"
+        lines = [
+            self._line("8P128551417T"),
+            self._line("BP128551418TH"),
+            self._line("BP128551417TH"),
+            self._line(valid_generic),
+            self._line("20.00"),
+            self._line("MISSING"),
+        ]
+        results = self._results(lines)
+        expected = [(1, i, ln.text) for i, ln in enumerate(lines, 1)]
+        raw = [
+            {"page": 1, "line": 1, "cleaned_text": "BP 1285-51417 TH", "status": "fixed",
+             "issues": "B/8", "candidates": []},
+            {"page": 1, "line": 2, "cleaned_text": "BP128551418TH", "status": "ok",
+             "issues": "", "candidates": ["BP128551417TH", "bad"]},
+            {"page": 1, "line": 3, "cleaned_text": "BP128551417TH", "status": "ok",
+             "issues": "", "candidates": []},
+            {"page": 1, "line": 4, "cleaned_text": valid_generic, "status": "ok",
+             "issues": "", "candidates": []},
+            {"page": 1, "line": 5, "cleaned_text": "", "status": "discard",
+             "issues": "น้ำหนัก", "candidates": []},
+        ]
+        stats = core.apply_gemini_items(results, expected, raw)
+        self.assertEqual(stats["fixed"], 1)
+        self.assertEqual(stats["suspect"], 2)   # bad S10 + missing reply
+        self.assertEqual(stats["ok"], 2)
+        self.assertEqual(stats["discard"], 1)
+        l1, l2, l3, l4, l5, l6 = lines
+        self.assertEqual(l1.text, "BP128551417TH")
+        self.assertEqual(l1.status, "fixed")
+        self.assertEqual(l1.original_text, "8P128551417T")
+        self.assertEqual(l1.issues, "B/8")
+        # Gemini said ok, but our S10 check rejects -> suspect
+        self.assertEqual(l2.status, "suspect")
+        self.assertIn("S10", l2.issues)
+        self.assertEqual(l2.candidates, ["BP128551417TH"])
+        self.assertEqual(l3.status, "ok")
+        self.assertEqual(l4.status, "ok")
+        self.assertEqual(l5.status, "discard")
+        self.assertEqual(l5.text, "20.00")
+        self.assertEqual(l5.issues, "น้ำหนัก")
+        self.assertEqual(l6.status, "suspect")
+        self.assertIn("ไม่ได้ตอบกลับ", l6.issues)
+
+    def test_exports_skip_discarded_and_keep_line_numbers(self):
+        lines = [self._line("BP128551417TH"), self._line("20.00"), self._line("BP128551418TH")]
+        lines[0].status = "fixed"
+        lines[1].status = "discard"
+        lines[1].issues = "น้ำหนัก"
+        lines[2].status = "suspect"
+        lines[2].issues = "check digit S10 ไม่ผ่าน"
+        results = self._results(lines)
+        self.assertEqual(core.build_plain_text(results), "BP128551417TH\nBP128551418TH")
+        self.assertIn("20.00", core.build_plain_text(results, include_discarded=True))
+        with tempfile.TemporaryDirectory() as td:
+            txt = os.path.join(td, "out.txt")
+            csvp = os.path.join(td, "out.csv")
+            self.assertEqual(core.export_txt(results, txt), 2)
+            with open(txt, encoding="utf-8") as f:
+                self.assertEqual(f.read(), "BP128551417TH\nBP128551418TH\n")
+            self.assertEqual(core.export_csv(results, csvp), 2)
+            with open(csvp, encoding="utf-8-sig") as f:
+                text = f.read()
+            self.assertIn("page,line,text,confidence,status,issue", text)
+            self.assertIn("1,1,BP128551417TH,0.9000,fixed,", text)
+            self.assertIn("1,3,BP128551418TH,0.9000,suspect,check digit S10 ไม่ผ่าน", text)
+            self.assertNotIn("20.00", text)
+            # include_discarded restores non-barcode rows
+            self.assertEqual(core.export_csv(results, csvp, include_discarded=True), 3)
+            with open(csvp, encoding="utf-8-sig") as f:
+                self.assertIn("1,2,20.00,0.9000,discard,น้ำหนัก", f.read())
+
+
 class ReadingOrderAndExportTests(unittest.TestCase):
     def _line(self, text, x0, y0, x1, y1, score=0.9):
         return core.TextLine(text=text, score=score,
@@ -105,6 +377,24 @@ class ReadingOrderAndExportTests(unittest.TestCase):
             self.assertIn("page,line,text,confidence", text)
             self.assertIn("1,1,BP128551417TH,0.9800", text)
             self.assertIn("2,1,HELLO,0.9000", text)
+
+    def test_edited_text_is_used_by_exports(self):
+        line = self._line("WR0NG", 0, 0, 80, 20, 0.9)
+        self.assertFalse(line.edited)
+        line.text = "RIGHT"
+        line.edited = True
+        results = {0: core.PageResult(page=0, rect=(0, 0, 1, 1), dpi=150, scale=1.0, lang="latin",
+                                      crop_size=(100, 60), lines=[line])}
+        self.assertEqual(core.build_plain_text(results), "RIGHT")
+        with tempfile.TemporaryDirectory() as td:
+            txt = os.path.join(td, "edited.txt")
+            csvp = os.path.join(td, "edited.csv")
+            core.export_txt(results, txt)
+            core.export_csv(results, csvp)
+            with open(txt, encoding="utf-8") as f:
+                self.assertEqual(f.read(), "RIGHT\n")
+            with open(csvp, encoding="utf-8-sig") as f:
+                self.assertIn("1,1,RIGHT,0.9000", f.read())
 
 
 class OcrEngineTests(unittest.TestCase):
